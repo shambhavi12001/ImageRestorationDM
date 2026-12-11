@@ -1,0 +1,75 @@
+# ROBUSTNESS, ESRGAN, BSD100 first 50, LR degraded (blur1.0). Same images and degradation as the diffusion runs.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: fsr-brob-esrgan-blur10
+spec:
+  backoffLimit: 6
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: main
+          image: pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime
+          command: ["bash", "/work/faithful-sr/scripts/nrp_run.sh", "baseline"]
+          env:
+            - name: PYTHONUNBUFFERED
+              value: "1"
+            - name: RUN
+              value: "ESRGAN"
+            - name: MODEL
+              value: "ESRGAN"
+            - name: WEIGHTS
+              value: "esrgan_x4.pth"
+            - name: RESULTS
+              value: "/work/results/robust_ESRGAN_blur1.0"
+            - name: DATASETS
+              value: "bsd100"
+            - name: LIMIT
+              value: "50"
+            - name: FSR_LR_DEG
+              value: "blur1.0"
+          resources:
+            requests:
+              nvidia.com/gpu: "1"
+              cpu: "6"
+              memory: 24Gi
+            limits:
+              nvidia.com/gpu: "1"
+              cpu: "6"
+              memory: 24Gi
+          volumeMounts:
+            - name: work
+              mountPath: /work
+            - name: dshm
+              mountPath: /dev/shm
+      volumes:
+        - name: work
+          persistentVolumeClaim:
+            claimName: fsr-data
+        - name: dshm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 8Gi
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: nvidia.com/gpu.product
+                    operator: In
+                    values:
+                      - NVIDIA-GeForce-RTX-3090
+                      - NVIDIA-A10
+                      - NVIDIA-L40
+                      - NVIDIA-RTX-A6000
+                      - NVIDIA-L40S
+                      - NVIDIA-GeForce-RTX-4090
+                      - NVIDIA-L4
+                      - NVIDIA-RTX-A5000
+                  # If a pod dies with UnexpectedAdmissionError ("GPU is lost") on one node,
+                  # remove the leading # of the next four lines and put that node's name in.
+                  # - key: kubernetes.io/hostname
+                  #   operator: NotIn
+                  #   values:
+                  #     - NODE-NAME-HERE

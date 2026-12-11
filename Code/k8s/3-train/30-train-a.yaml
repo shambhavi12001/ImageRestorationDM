@@ -1,0 +1,71 @@
+# The long run for model A (seed 0). A Job, so it frees its GPU when it ends
+# and restarts itself after an eviction, resuming from /work/ckpt_A/latest.pt.
+# 300000 steps is the target, not a requirement: you can stop it anywhere and
+# use the newest checkpoint (constant learning rate, so every checkpoint is valid).
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: fsr-train-a
+spec:
+  backoffLimit: 12
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: main
+          image: pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime
+          command: ["bash", "/work/faithful-sr/scripts/nrp_run.sh", "train"]
+          env:
+            - name: PYTHONUNBUFFERED
+              value: "1"
+            - name: RUN
+              value: "A"
+            - name: SEED
+              value: "0"
+            - name: STEPS
+              value: "300000"
+            - name: BATCH_SIZE
+              value: "16"
+            - name: PATCH
+              value: "128"
+            - name: KEEP_LAST
+              value: "5"
+          resources:
+            requests:
+              nvidia.com/gpu: "1"
+              cpu: "8"
+              memory: 32Gi
+            limits:
+              nvidia.com/gpu: "1"
+              cpu: "8"
+              memory: 32Gi
+          volumeMounts:
+            - name: work
+              mountPath: /work
+            - name: dshm
+              mountPath: /dev/shm
+      volumes:
+        - name: work
+          persistentVolumeClaim:
+            claimName: fsr-data
+        - name: dshm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 8Gi
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: nvidia.com/gpu.product
+                    operator: In
+                    values:
+                      - NVIDIA-GeForce-RTX-3090
+                      - NVIDIA-A10
+                      - NVIDIA-L40
+                      - NVIDIA-RTX-A6000
+                      - NVIDIA-L40S
+                      - NVIDIA-GeForce-RTX-4090
+                      - NVIDIA-GeForce-RTX-4090
+                      - NVIDIA-L4
+                      - NVIDIA-RTX-A5000

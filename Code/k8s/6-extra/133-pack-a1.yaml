@@ -1,0 +1,39 @@
+# Bundles everything of run A1 (results, analysis, logs, training log) into /work/out/A1_bundle.tgz.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: fsr-pack-a1
+spec:
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: main
+          image: pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime
+          command: ["bash", "/work/faithful-sr/scripts/nrp_run.sh", "pack"]
+          env:
+            - name: PYTHONUNBUFFERED
+              value: "1"
+            - name: RUN
+              value: "A1"
+          resources:
+            requests:
+              cpu: "1"
+              memory: 2Gi
+            limits:
+              cpu: "1"
+              memory: 2Gi
+          volumeMounts:
+            - name: work
+              mountPath: /work
+            - name: dshm
+              mountPath: /dev/shm
+      volumes:
+        - name: work
+          persistentVolumeClaim:
+            claimName: fsr-data
+        - name: dshm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 8Gi

@@ -1,0 +1,37 @@
+# Pack everything ResShift produced into /work/out/ResShiftD_bundle.tgz (CPU only).
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: fsr-rs-pack
+spec:
+  backoffLimit: 1
+  completions: 1
+  parallelism: 1
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: main
+          image: pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime
+          command: ["bash", "/work/faithful-sr/scripts/nrp_run.sh", "resshift-pack"]
+          env:
+            - name: PYTHONUNBUFFERED
+              value: "1"
+            - name: RUN
+              value: "ResShiftD"
+          resources:
+            requests: {cpu: "2", memory: 4Gi}
+            limits: {cpu: "2", memory: 4Gi}
+          volumeMounts:
+            - name: work
+              mountPath: /work
+            - name: dshm
+              mountPath: /dev/shm
+      volumes:
+        - name: work
+          persistentVolumeClaim:
+            claimName: fsr-data
+        - name: dshm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 8Gi

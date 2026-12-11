@@ -1,0 +1,86 @@
+# ROBUSTNESS, run Av2, plain arm, BSD100 first 50, LR degraded (blur1.0), s=0.4 and 1.0, seeds 0-2. Same as A and Av.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: fsr-rob-av2-plain-blur10
+spec:
+  backoffLimit: 20
+  completions: 1
+  parallelism: 1
+  completionMode: Indexed
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: main
+          image: pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime
+          command: ["bash", "/work/faithful-sr/scripts/nrp_run.sh", "sweep"]
+          env:
+            - name: PYTHONUNBUFFERED
+              value: "1"
+            - name: RUN
+              value: "Av2"
+            - name: ARM
+              value: "plain"
+            - name: CHECKPOINT
+              value: "/work/out/final_Av2.pt"
+            - name: RESULTS
+              value: "/work/results/robust_Av2_blur1.0"
+            - name: NUM_SHARDS
+              value: "1"
+            - name: DATASETS
+              value: "bsd100"
+            - name: SAVE_IMAGES
+              value: "0"
+            - name: LIMIT
+              value: "50"
+            - name: STRENGTHS
+              value: "0.4 1.0"
+            - name: SEEDS
+              value: "0 1 2"
+            - name: FSR_LR_DEG
+              value: "blur1.0"
+          resources:
+            requests:
+              nvidia.com/gpu: "1"
+              cpu: "6"
+              memory: 24Gi
+            limits:
+              nvidia.com/gpu: "1"
+              cpu: "6"
+              memory: 24Gi
+          volumeMounts:
+            - name: work
+              mountPath: /work
+            - name: dshm
+              mountPath: /dev/shm
+      volumes:
+        - name: work
+          persistentVolumeClaim:
+            claimName: fsr-data
+        - name: dshm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 8Gi
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: nvidia.com/gpu.product
+                    operator: In
+                    values:
+                      - NVIDIA-GeForce-RTX-3090
+                      - NVIDIA-A10
+                      - NVIDIA-L40
+                      - NVIDIA-RTX-A6000
+                      - NVIDIA-L40S
+                      - NVIDIA-GeForce-RTX-4090
+                      - NVIDIA-L4
+                      - NVIDIA-RTX-A5000
+                  # If a pod dies with UnexpectedAdmissionError ("GPU is lost") on one node,
+                  # remove the leading # of the next four lines and put that node's name in.
+                  # - key: kubernetes.io/hostname
+                  #   operator: NotIn
+                  #   values:
+                  #     - NODE-NAME-HERE

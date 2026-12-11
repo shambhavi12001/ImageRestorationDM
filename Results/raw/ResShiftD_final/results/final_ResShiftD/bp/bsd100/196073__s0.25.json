@@ -1,0 +1,84 @@
+{
+ "dataset": "bsd100",
+ "image": "196073",
+ "strength": 0.25,
+ "t0": 1,
+ "nfe": 1,
+ "back_projection": true,
+ "n_seeds": 5,
+ "per_seed": [
+  {
+   "seed": 0,
+   "psnr": 27.631603531622538,
+   "ssim": 0.5040535174370363,
+   "lr_consistency": Infinity,
+   "seconds": 0.6436045252525253,
+   "lpips": 0.7697854042053223
+  },
+  {
+   "seed": 1,
+   "psnr": 27.63744758606871,
+   "ssim": 0.5041738533740897,
+   "lr_consistency": Infinity,
+   "seconds": 0.7146929292929293,
+   "lpips": 0.767937183380127
+  },
+  {
+   "seed": 2,
+   "psnr": 27.625522157866076,
+   "ssim": 0.504114991627969,
+   "lr_consistency": Infinity,
+   "seconds": 0.6453973939393939,
+   "lpips": 0.769855260848999
+  },
+  {
+   "seed": 3,
+   "psnr": 27.635504009038037,
+   "ssim": 0.5043894164780502,
+   "lr_consistency": Infinity,
+   "seconds": 0.50721801010101,
+   "lpips": 0.767818808555603
+  },
+  {
+   "seed": 4,
+   "psnr": 27.639987713191626,
+   "ssim": 0.5043587407132677,
+   "lr_consistency": Infinity,
+   "seconds": 0.5754986363636363,
+   "lpips": 0.76736980676651
+  }
+ ],
+ "mean": {
+  "psnr": 27.6340129995574,
+  "ssim": 0.5042181039260825,
+  "lr_consistency": Infinity,
+  "seconds": 0.617282298989899,
+  "lpips": 0.7685532927513122
+ },
+ "cross_seed_std": 0.0023694790397824693,
+ "hr_shape": [
+  320,
+  480,
+  3
+ ],
+ "model": "resshift_bicsrx4_s4",
+ "provenance": {
+  "model": "resshift_bicsrx4_s4",
+  "resshift_commit": "bb03b7d",
+  "resshift_device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "FSR_CROP": "",
+  "FSR_LR_DEG": "",
+  "strength_def": "s=k/4: last k of 4 steps, entered at x_{k-1} = z_y + kappa*sqrt(eta_{k-1})*eps",
+  "bp_def": "per step: decode z0_hat, x0 <- x0 - H^+(H x0 - y) (our BicubicOperator), re-encode, redo the step with the same noise; plus one pixel projection of the decoded output",
+  "seconds_note": "GPU-synchronised sampling seconds per image, model loading excluded",
+  "note": "LR made with our degradation; output scored with our metrics"
+ }
+}

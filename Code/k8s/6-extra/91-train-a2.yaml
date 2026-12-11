@@ -1,0 +1,69 @@
+# Replicate of model A (epsilon, 300000 steps), seed 12, from scratch. Writes /work/ckpt_A2.
+# KEEP_LAST 2 keeps the disk use at about 3 GB. Resumes itself after an eviction.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: fsr-train-a2
+spec:
+  backoffLimit: 12
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: main
+          image: pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime
+          command: ["bash", "/work/faithful-sr/scripts/nrp_run.sh", "train"]
+          env:
+            - name: PYTHONUNBUFFERED
+              value: "1"
+            - name: RUN
+              value: "A2"
+            - name: SEED
+              value: "12"
+            - name: STEPS
+              value: "300000"
+            - name: BATCH_SIZE
+              value: "16"
+            - name: PATCH
+              value: "128"
+            - name: KEEP_LAST
+              value: "2"
+          resources:
+            requests:
+              nvidia.com/gpu: "1"
+              cpu: "8"
+              memory: 32Gi
+            limits:
+              nvidia.com/gpu: "1"
+              cpu: "8"
+              memory: 32Gi
+          volumeMounts:
+            - name: work
+              mountPath: /work
+            - name: dshm
+              mountPath: /dev/shm
+      volumes:
+        - name: work
+          persistentVolumeClaim:
+            claimName: fsr-data
+        - name: dshm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 8Gi
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: nvidia.com/gpu.product
+                    operator: In
+                    values:
+                      - NVIDIA-GeForce-RTX-3090
+                      - NVIDIA-A10
+                      - NVIDIA-L40
+                      - NVIDIA-RTX-A6000
+                      - NVIDIA-L40S
+                      - NVIDIA-GeForce-RTX-4090
+                      - NVIDIA-GeForce-RTX-4090
+                      - NVIDIA-L4
+                      - NVIDIA-RTX-A5000

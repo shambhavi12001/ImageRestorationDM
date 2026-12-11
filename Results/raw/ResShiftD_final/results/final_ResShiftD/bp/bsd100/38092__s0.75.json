@@ -1,0 +1,84 @@
+{
+ "dataset": "bsd100",
+ "image": "38092",
+ "strength": 0.75,
+ "t0": 3,
+ "nfe": 3,
+ "back_projection": true,
+ "n_seeds": 5,
+ "per_seed": [
+  {
+   "seed": 0,
+   "psnr": 25.980832622341094,
+   "ssim": 0.6838744865301651,
+   "lr_consistency": 82.08764193262235,
+   "seconds": 1.2509995959595959,
+   "lpips": 0.3819688856601715
+  },
+  {
+   "seed": 1,
+   "psnr": 26.02144063554958,
+   "ssim": 0.6850409607133212,
+   "lr_consistency": 76.60478681909673,
+   "seconds": 1.244522505050505,
+   "lpips": 0.38233330845832825
+  },
+  {
+   "seed": 2,
+   "psnr": 25.963016557305902,
+   "ssim": 0.6840983802655621,
+   "lr_consistency": 81.88088869633242,
+   "seconds": 1.235473696969697,
+   "lpips": 0.3882577419281006
+  },
+  {
+   "seed": 3,
+   "psnr": 25.990513979597768,
+   "ssim": 0.6849086027797351,
+   "lr_consistency": 82.16247324281841,
+   "seconds": 1.1663281313131313,
+   "lpips": 0.38155555725097656
+  },
+  {
+   "seed": 4,
+   "psnr": 25.96826034424317,
+   "ssim": 0.683950738767848,
+   "lr_consistency": 81.74166219617872,
+   "seconds": 1.3259118686868687,
+   "lpips": 0.3836901783943176
+  }
+ ],
+ "mean": {
+  "psnr": 25.984812827807502,
+  "ssim": 0.6843746338113263,
+  "lr_consistency": 80.89549057740973,
+  "seconds": 1.2446471595959596,
+  "lpips": 0.3835611343383789
+ },
+ "cross_seed_std": 0.009501253675979173,
+ "hr_shape": [
+  320,
+  480,
+  3
+ ],
+ "model": "resshift_bicsrx4_s4",
+ "provenance": {
+  "model": "resshift_bicsrx4_s4",
+  "resshift_commit": "bb03b7d",
+  "resshift_device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "FSR_CROP": "",
+  "FSR_LR_DEG": "",
+  "strength_def": "s=k/4: last k of 4 steps, entered at x_{k-1} = z_y + kappa*sqrt(eta_{k-1})*eps",
+  "bp_def": "per step: decode z0_hat, x0 <- x0 - H^+(H x0 - y) (our BicubicOperator), re-encode, redo the step with the same noise; plus one pixel projection of the decoded output",
+  "seconds_note": "GPU-synchronised sampling seconds per image, model loading excluded",
+  "note": "LR made with our degradation; output scored with our metrics"
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "dataset": "bsd100",
+ "image": "69015",
+ "model": "ResShift",
+ "psnr": 29.908689994039584,
+ "ssim": 0.7809112218531644,
+ "lr_consistency": 44.239131841397594,
+ "seconds": 1.4196898387499095,
+ "lpips": 0.1446770280599594,
+ "n_seeds": 5,
+ "per_seed": [
+  {
+   "seed": 0,
+   "psnr": 29.81297898915789,
+   "ssim": 0.7787329534542153,
+   "lr_consistency": 43.81724967963124,
+   "seconds": 1.489651518750179,
+   "lpips": 0.1384456306695938
+  },
+  {
+   "seed": 1,
+   "psnr": 30.033395320567728,
+   "ssim": 0.7864816312888494,
+   "lr_consistency": 44.31442500481276,
+   "seconds": 1.4146870687502087,
+   "lpips": 0.15883274376392365
+  },
+  {
+   "seed": 2,
+   "psnr": 29.837253712874755,
+   "ssim": 0.7782257039377368,
+   "lr_consistency": 44.22503184314554,
+   "seconds": 1.4149661437499161,
+   "lpips": 0.13858091831207275
+  },
+  {
+   "seed": 3,
+   "psnr": 29.996496686763045,
+   "ssim": 0.7832945001797538,
+   "lr_consistency": 44.449417187194356,
+   "seconds": 1.3893610520994115,
+   "lpips": 0.1507786363363266
+  },
+  {
+   "seed": 4,
+   "psnr": 29.86332526083451,
+   "ssim": 0.7778213204052666,
+   "lr_consistency": 44.38953549220408,
+   "seconds": 1.389783410399832,
+   "lpips": 0.13674721121788025
+  }
+ ],
+ "cross_seed_std": 0.013098588319824401,
+ "hr_shape": [
+  480,
+  320,
+  3
+ ],
+ "provenance": {
+  "model": "ResShift",
+  "weights": "resshift_bicsrx4_s4.pth",
+  "resshift_commit": "bb03b7d",
+  "nfe": 4,
+  "resshift_device": "mps",
+  "resshift_precision": "fp32",
+  "lpips_device": "cpu",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "FSR_CROP": "",
+  "FSR_LR_DEG": "",
+  "seconds_note": "wall clock per image on this device, includes model loading per chunk",
+  "note": "LR made with our degradation; output scored with our metrics"
+ }
+}

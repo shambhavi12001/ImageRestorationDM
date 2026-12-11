@@ -1,0 +1,16 @@
+# Persistent storage: data, weights, checkpoints, results, logs. 50 GB is enough:
+# data ~6 GB, five checkpoints ~5 GB, results and figures a few GB.
+# rook-cephfs is ReadWriteMany, so the loader pod and a training pod can both
+# mount it at once. If `kubectl get storageclass` does not list rook-cephfs,
+# use the ReadWriteMany class it does list.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: fsr-data
+spec:
+  storageClassName: rook-cephfs
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 50Gi

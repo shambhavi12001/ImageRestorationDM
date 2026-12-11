@@ -1,0 +1,57 @@
+{
+  "dataset": "bsd100",
+  "image": "229036",
+  "strength": 1.0,
+  "t0": 1000,
+  "nfe": 50,
+  "back_projection": true,
+  "n_seeds": 3,
+  "per_seed": [
+    {
+      "seed": 0,
+      "psnr": 18.046967536471435,
+      "ssim": 0.290701269577829,
+      "lr_consistency": 65.03001916405258,
+      "seconds": 3.7222168750013225,
+      "lpips": 0.6489656567573547
+    },
+    {
+      "seed": 1,
+      "psnr": 18.022871278463136,
+      "ssim": 0.28453989403022106,
+      "lr_consistency": 63.942105308859,
+      "seconds": 3.7260362369997893,
+      "lpips": 0.6680223345756531
+    },
+    {
+      "seed": 2,
+      "psnr": 18.602751226728017,
+      "ssim": 0.3207705387751054,
+      "lr_consistency": 65.35439210545891,
+      "seconds": 3.722212477005087,
+      "lpips": 0.575345516204834
+    }
+  ],
+  "mean": {
+    "psnr": 18.224196680554197,
+    "ssim": 0.29867056746105186,
+    "lr_consistency": 64.7755055261235,
+    "seconds": 3.723488529668733,
+    "lpips": 0.6307778358459473
+  },
+  "cross_seed_std": 0.08268117046090057,
+  "hr_shape": [
+    320,
+    480,
+    3
+  ],
+  "provenance": {
+    "git_commit": "unknown",
+    "config_hash": "ae5a1a9e253e",
+    "checkpoint": "/work/out/final_A1.pt",
+    "device": "cuda",
+    "host": "fsr-rob-a1-bp-noise10-0",
+    "python": "3.11.13",
+    "timestamp": "2026-11-14T16:41:43Z"
+  }
+}

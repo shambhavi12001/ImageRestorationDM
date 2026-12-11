@@ -1,0 +1,44 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: fsr-diag3-trend
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: main
+          image: pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime
+          command:
+            - bash
+            - -c
+            - >
+              cd /work/faithful-sr &&
+              ln -sfn /work/data data &&
+              python -m pip install -q --no-cache-dir -r requirements-nrp.txt 2>&1 | tail -n 2 ;
+              for ck in step_0001000 step_0002000 step_0003000 ; do
+              echo "######## $ck" ;
+              python scripts/diagnose_overfit.py /work/ckpt_overfit_A/$ck.pt
+              --n 5 --t-list 100 500 --strengths 0.2 1.0 ;
+              done 2>&1 | tee /work/logs/diag3_trend_A.log ;
+              sleep 5
+          env:
+            - name: PYTHONUNBUFFERED
+              value: "1"
+            - name: OMP_NUM_THREADS
+              value: "4"
+          resources:
+            requests:
+              cpu: "4"
+              memory: 12Gi
+            limits:
+              cpu: "4"
+              memory: 12Gi
+          volumeMounts:
+            - name: work
+              mountPath: /work
+      volumes:
+        - name: work
+          persistentVolumeClaim:
+            claimName: fsr-data

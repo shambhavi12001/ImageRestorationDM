@@ -1,0 +1,41 @@
+# Gate 2: EDSR reproduces published numbers. Needs a GPU.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: fsr-gate2
+spec:
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: main
+          image: pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime
+          command: ["bash", "/work/faithful-sr/scripts/nrp_run.sh", "gate2"]
+          env:
+            - name: PYTHONUNBUFFERED
+              value: "1"
+            - name: RUN
+              value: "A"
+          resources:
+            requests:
+              nvidia.com/gpu: "1"
+              cpu: "1"
+              memory: 6Gi
+            limits:
+              nvidia.com/gpu: "1"
+              cpu: "1"
+              memory: 6Gi
+          volumeMounts:
+            - name: work
+              mountPath: /work
+            - name: dshm
+              mountPath: /dev/shm
+      volumes:
+        - name: work
+          persistentVolumeClaim:
+            claimName: fsr-data
+        - name: dshm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 8Gi

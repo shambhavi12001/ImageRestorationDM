@@ -1,0 +1,28 @@
+==============================================================
+ task fetch-baselines  run EDSR  2026-11-12T19:14:16Z  host fsr-fetch-baselines-fbbhg
+==============================================================
+  [get ] swinir_x4.pth <- https://github.com/JingyunLiang/SwinIR/releases/download/v0.0/001_classicalSR_DF2K_s64w8_SwinIR-M_x4.pth
+  [ok  ] swinir_x4.pth (67869037 bytes)
+  [get ] esrgan_x4.pth <- https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/ESRGAN_SRx4_DF2KOST_official-ff704c30.pth
+  [FAIL] esrgan_x4.pth: HTTP Error 404: Not Found
+
+Some downloads failed. The cluster may not reach that host. Download the file in a browser and copy it to the volume:
+    https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/ESRGAN_SRx4_DF2KOST_official-ff704c30.pth
+    kubectl cp <local file> fsr-loader:/work/weights/esrgan_x4.pth
+==============================================================
+ task fetch-baselines  run EDSR  2026-11-12T19:14:35Z  host fsr-fetch-baselines-hl22d
+==============================================================
+  [have] swinir_x4.pth (67869037 bytes)
+  [get ] esrgan_x4.pth <- https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/ESRGAN_SRx4_DF2KOST_official-ff704c30.pth
+  [FAIL] esrgan_x4.pth: HTTP Error 404: Not Found
+
+Some downloads failed. The cluster may not reach that host. Download the file in a browser and copy it to the volume:
+    https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/ESRGAN_SRx4_DF2KOST_official-ff704c30.pth
+    kubectl cp <local file> fsr-loader:/work/weights/esrgan_x4.pth
+==============================================================
+ task fetch-baselines  run EDSR  2026-11-12T19:21:53Z  host fsr-fetch-baselines-rfp8v
+==============================================================
+  [have] swinir_x4.pth (67869037 bytes)
+  [get ] esrgan_x4.pth <- https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.1/ESRGAN_SRx4_DF2KOST_official-ff704c30.pth
+  [ok  ] esrgan_x4.pth (66922040 bytes)
+task fetch-baselines finished OK  19:21:56

@@ -1,0 +1,23 @@
+# A tiny CPU-only pod whose only job is to hold the volume open so that you can
+# copy code in and results out with `kubectl cp`. It requests no GPU, so it
+# costs nobody anything. Delete it when you are done:  kubectl delete pod fsr-loader
+apiVersion: v1
+kind: Pod
+metadata:
+  name: fsr-loader
+spec:
+  restartPolicy: Never
+  containers:
+    - name: main
+      image: ubuntu:22.04
+      command: ["sleep", "infinity"]
+      resources:
+        requests: {cpu: "500m", memory: 512Mi}
+        limits: {cpu: "500m", memory: 512Mi}
+      volumeMounts:
+        - name: work
+          mountPath: /work
+  volumes:
+    - name: work
+      persistentVolumeClaim:
+        claimName: fsr-data

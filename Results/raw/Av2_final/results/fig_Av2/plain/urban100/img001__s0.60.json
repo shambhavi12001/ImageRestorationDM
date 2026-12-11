@@ -1,0 +1,49 @@
+{
+  "dataset": "urban100",
+  "image": "img001",
+  "strength": 0.6,
+  "t0": 600,
+  "nfe": 30,
+  "back_projection": false,
+  "n_seeds": 2,
+  "per_seed": [
+    {
+      "seed": 0,
+      "psnr": 26.583636039212966,
+      "ssim": 0.7177854118427555,
+      "lr_consistency": 57.268754985797344,
+      "seconds": 10.49123682500067,
+      "lpips": 0.15358904004096985
+    },
+    {
+      "seed": 1,
+      "psnr": 26.52606430561466,
+      "ssim": 0.714584575668274,
+      "lr_consistency": 57.22156297831021,
+      "seconds": 10.351365179998538,
+      "lpips": 0.1513270139694214
+    }
+  ],
+  "mean": {
+    "psnr": 26.554850172413815,
+    "ssim": 0.7161849937555147,
+    "lr_consistency": 57.24515898205378,
+    "seconds": 10.421301002499604,
+    "lpips": 0.15245802700519562
+  },
+  "cross_seed_std": 0.016405538776182803,
+  "hr_shape": [
+    644,
+    1024,
+    3
+  ],
+  "provenance": {
+    "git_commit": "unknown",
+    "config_hash": "60fd7531502f",
+    "checkpoint": "/work/out/final_Av2.pt",
+    "device": "cuda",
+    "host": "fsr-fig-av2-plain-0",
+    "python": "3.11.13",
+    "timestamp": "2026-11-14T17:12:26Z"
+  }
+}

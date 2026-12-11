@@ -1,0 +1,84 @@
+{
+ "dataset": "set5",
+ "image": "butterfly",
+ "strength": 0.75,
+ "t0": 3,
+ "nfe": 3,
+ "back_projection": true,
+ "n_seeds": 5,
+ "per_seed": [
+  {
+   "seed": 0,
+   "psnr": 27.421655185388364,
+   "ssim": 0.9032291602630237,
+   "lr_consistency": Infinity,
+   "seconds": 0.8585004999999999,
+   "lpips": 0.09444592893123627
+  },
+  {
+   "seed": 1,
+   "psnr": 27.397933163719593,
+   "ssim": 0.9059539458716592,
+   "lr_consistency": 96.06290063374476,
+   "seconds": 1.39278725,
+   "lpips": 0.08535829931497574
+  },
+  {
+   "seed": 2,
+   "psnr": 27.316377007241552,
+   "ssim": 0.904616566505589,
+   "lr_consistency": Infinity,
+   "seconds": 2.0256175,
+   "lpips": 0.10481131076812744
+  },
+  {
+   "seed": 3,
+   "psnr": 27.652820957194244,
+   "ssim": 0.9076922912541299,
+   "lr_consistency": Infinity,
+   "seconds": 1.44639425,
+   "lpips": 0.0967407301068306
+  },
+  {
+   "seed": 4,
+   "psnr": 27.149532739950754,
+   "ssim": 0.8992312486322155,
+   "lr_consistency": Infinity,
+   "seconds": 1.2818542499999999,
+   "lpips": 0.12653499841690063
+  }
+ ],
+ "mean": {
+  "psnr": 27.387663810698903,
+  "ssim": 0.9041446425053234,
+  "lr_consistency": Infinity,
+  "seconds": 1.4010307499999999,
+  "lpips": 0.10157825350761414
+ },
+ "cross_seed_std": 0.012481054123428259,
+ "hr_shape": [
+  256,
+  256,
+  3
+ ],
+ "model": "resshift_bicsrx4_s4",
+ "provenance": {
+  "model": "resshift_bicsrx4_s4",
+  "resshift_commit": "bb03b7d",
+  "resshift_device": "cuda",
+  "gpu": "NVIDIA A10",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "FSR_CROP": "",
+  "FSR_LR_DEG": "",
+  "strength_def": "s=k/4: last k of 4 steps, entered at x_{k-1} = z_y + kappa*sqrt(eta_{k-1})*eps",
+  "bp_def": "per step: decode z0_hat, x0 <- x0 - H^+(H x0 - y) (our BicubicOperator), re-encode, redo the step with the same noise; plus one pixel projection of the decoded output",
+  "seconds_note": "GPU-synchronised sampling seconds per image, model loading excluded",
+  "note": "LR made with our degradation; output scored with our metrics"
+ }
+}

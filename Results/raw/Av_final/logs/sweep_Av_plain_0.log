@@ -1,0 +1,408 @@
+==============================================================
+ task sweep  run Av  2026-11-10T20:53:55Z  host fsr-sweep-av-plain-0
+==============================================================
+  installing python packages (no pip cache on the volume; this repeats per container)
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+  DIV2K_train_HR: 800 images
+  DIV2K_valid_HR: 100 images
+  Set5: 5 images
+  Set14: 14 images
+  BSD100: 100 images
+  Urban100: 100 images
+  GPU        NVIDIA A10 (sm_86)
+  torch      2.8.0+cu128  built for CUDA 12.8
+  matmul     ok
+
+  device        cuda
+  checkpoint    /work/out/final_Av.pt (step 199999, EMA weights)
+  arm           plain
+  strengths     [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
+  seeds         [0, 1, 2, 3, 4]
+  datasets      ['bsd100', 'urban100']
+  shard         0/7
+  config hash   3387a18f6d11
+
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+/opt/conda/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/opt/conda/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /opt/conda/lib/python3.11/site-packages/lpips/weights/v0.1/alex.pth
+  [10/172] done 10 skipped 0 failed 0  390 groups/h  eta 0.4h
+  [20/172] done 20 skipped 0 failed 0  360 groups/h  eta 0.4h
+  [30/172] done 30 skipped 0 failed 0  333 groups/h  eta 0.4h
+  [40/172] done 40 skipped 0 failed 0  344 groups/h  eta 0.4h
+  [50/172] done 50 skipped 0 failed 0  340 groups/h  eta 0.4h
+  [60/172] done 60 skipped 0 failed 0  331 groups/h  eta 0.3h
+  [70/172] done 70 skipped 0 failed 0  338 groups/h  eta 0.3h
+  [80/172] done 80 skipped 0 failed 0  337 groups/h  eta 0.3h
+  [90/172] done 90 skipped 0 failed 0  261 groups/h  eta 0.3h
+  [100/172] done 100 skipped 0 failed 0  200 groups/h  eta 0.4h
+  [110/172] done 110 skipped 0 failed 0  161 groups/h  eta 0.4h
+  [120/172] done 120 skipped 0 failed 0  137 groups/h  eta 0.4h
+  [130/172] done 130 skipped 0 failed 0  128 groups/h  eta 0.3h
+  [140/172] done 140 skipped 0 failed 0  119 groups/h  eta 0.3h
+  [150/172] done 150 skipped 0 failed 0  108 groups/h  eta 0.2h
+  [160/172] done 160 skipped 0 failed 0  102 groups/h  eta 0.1h
+  [170/172] done 170 skipped 0 failed 0  97 groups/h  eta 0.0h
+  [172/172] done 172 skipped 0 failed 0  95 groups/h  eta 0.0h
+
+{
+  "shard": "0/7",
+  "assigned": 172,
+  "completed": 172,
+  "skipped_existing": 0,
+  "failed": 0,
+  "seconds": 6484.353282265016,
+  "provenance": {
+    "git_commit": "unknown",
+    "config_hash": "3387a18f6d11",
+    "checkpoint": "/work/out/final_Av.pt",
+    "device": "cuda",
+    "host": "fsr-sweep-av-plain-0",
+    "python": "3.11.13",
+    "timestamp": "2026-11-10T20:58:53Z"
+  }
+}
+task sweep finished OK  22:47:43
+==============================================================
+ task sweep  run Av  2026-11-12T20:35:35Z  host fsr-robust-av-plain-blur10-0
+==============================================================
+  installing python packages (no pip cache on the volume; this repeats per container)
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+  DIV2K_train_HR: 800 images
+  DIV2K_valid_HR: 100 images
+  Set5: 5 images
+  Set14: 14 images
+  BSD100: 100 images
+  Urban100: 100 images
+  GPU        NVIDIA A10 (sm_86)
+  torch      2.8.0+cu128  built for CUDA 12.8
+  matmul     ok
+
+  device        cuda
+  checkpoint    /work/out/final_Av.pt (step 199999, EMA weights)
+  arm           plain
+  strengths     [0.4, 1.0]
+  seeds         [0, 1, 2]
+  datasets      ['bsd100']
+  shard         0/1
+  config hash   a25b69112766
+
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+/opt/conda/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/opt/conda/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /opt/conda/lib/python3.11/site-packages/lpips/weights/v0.1/alex.pth
+  [10/100] done 10 skipped 0 failed 0  420 groups/h  eta 0.2h
+  [20/100] done 20 skipped 0 failed 0  421 groups/h  eta 0.2h
+  [30/100] done 30 skipped 0 failed 0  422 groups/h  eta 0.2h
+  [40/100] done 40 skipped 0 failed 0  422 groups/h  eta 0.1h
+  [50/100] done 50 skipped 0 failed 0  422 groups/h  eta 0.1h
+  [60/100] done 60 skipped 0 failed 0  423 groups/h  eta 0.1h
+  [70/100] done 70 skipped 0 failed 0  423 groups/h  eta 0.1h
+  [80/100] done 80 skipped 0 failed 0  423 groups/h  eta 0.0h
+  [90/100] done 90 skipped 0 failed 0  423 groups/h  eta 0.0h
+  [100/100] done 100 skipped 0 failed 0  423 groups/h  eta 0.0h
+
+{
+  "shard": "0/1",
+  "assigned": 100,
+  "completed": 100,
+  "skipped_existing": 0,
+  "failed": 0,
+  "seconds": 850.820693898946,
+  "provenance": {
+    "git_commit": "unknown",
+    "config_hash": "a25b69112766",
+    "checkpoint": "/work/out/final_Av.pt",
+    "device": "cuda",
+    "host": "fsr-robust-av-plain-blur10-0",
+    "python": "3.11.13",
+    "timestamp": "2026-11-12T20:39:07Z"
+  }
+}
+task sweep finished OK  20:54:05
+==============================================================
+ task sweep  run Av  2026-11-12T21:07:42Z  host fsr-div2k-av-plain-0
+==============================================================
+  installing python packages (no pip cache on the volume; this repeats per container)
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+  DIV2K_train_HR: 800 images
+  DIV2K_valid_HR: 100 images
+  Set5: 5 images
+  Set14: 14 images
+  BSD100: 100 images
+  Urban100: 100 images
+  GPU        NVIDIA L4 (sm_89)
+  torch      2.8.0+cu128  built for CUDA 12.8
+  matmul     ok
+
+  device        cuda
+  checkpoint    /work/out/final_Av.pt (step 199999, EMA weights)
+  arm           plain
+  strengths     [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
+  seeds         [0, 1, 2, 3, 4]
+  datasets      ['div2k_val']
+  shard         0/5
+  config hash   d0eaa77988e4
+
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+/opt/conda/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/opt/conda/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /opt/conda/lib/python3.11/site-packages/lpips/weights/v0.1/alex.pth
+  [10/24] done 10 skipped 0 failed 0  25 groups/h  eta 0.6h
+  [20/24] done 20 skipped 0 failed 0  27 groups/h  eta 0.1h
+  [24/24] done 24 skipped 0 failed 0  27 groups/h  eta 0.0h
+
+{
+  "shard": "0/5",
+  "assigned": 24,
+  "completed": 24,
+  "skipped_existing": 0,
+  "failed": 0,
+  "seconds": 3237.69059201004,
+  "provenance": {
+    "git_commit": "unknown",
+    "config_hash": "d0eaa77988e4",
+    "checkpoint": "/work/out/final_Av.pt",
+    "device": "cuda",
+    "host": "fsr-div2k-av-plain-0",
+    "python": "3.11.13",
+    "timestamp": "2026-11-12T21:08:54Z"
+  }
+}
+task sweep finished OK  22:03:03
+==============================================================
+ task sweep  run Av  2026-11-13T01:00:18Z  host fsr-extra-av-plain-0
+==============================================================
+  installing python packages (no pip cache on the volume; this repeats per container)
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+  DIV2K_train_HR: 800 images
+  DIV2K_valid_HR: 100 images
+  Set5: 5 images
+  Set14: 14 images
+  BSD100: 100 images
+  Urban100: 100 images
+  GPU        NVIDIA A10 (sm_86)
+  torch      2.8.0+cu128  built for CUDA 12.8
+  matmul     ok
+
+  device        cuda
+  checkpoint    /work/out/final_Av.pt (step 199999, EMA weights)
+  arm           plain
+  strengths     [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
+  seeds         [0, 1, 2, 3, 4]
+  datasets      ['set5', 'set14']
+  shard         0/1
+  config hash   13aa1b0a2689
+
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+/opt/conda/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/opt/conda/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /opt/conda/lib/python3.11/site-packages/lpips/weights/v0.1/alex.pth
+  [10/114] done 10 skipped 0 failed 0  210 groups/h  eta 0.5h
+  [20/114] done 20 skipped 0 failed 0  188 groups/h  eta 0.5h
+  [30/114] done 30 skipped 0 failed 0  238 groups/h  eta 0.4h
+  [40/114] done 40 skipped 0 failed 0  279 groups/h  eta 0.3h
+  [50/114] done 50 skipped 0 failed 0  297 groups/h  eta 0.2h
+  [60/114] done 60 skipped 0 failed 0  268 groups/h  eta 0.2h
+  [70/114] done 70 skipped 0 failed 0  248 groups/h  eta 0.2h
+  [80/114] done 80 skipped 0 failed 0  235 groups/h  eta 0.1h
+  [90/114] done 90 skipped 0 failed 0  229 groups/h  eta 0.1h
+  [100/114] done 100 skipped 0 failed 0  247 groups/h  eta 0.1h
+  [110/114] done 110 skipped 0 failed 0  262 groups/h  eta 0.0h
+  [114/114] done 114 skipped 0 failed 0  266 groups/h  eta 0.0h
+
+{
+  "shard": "0/1",
+  "assigned": 114,
+  "completed": 114,
+  "skipped_existing": 0,
+  "failed": 0,
+  "seconds": 1540.6487982969265,
+  "provenance": {
+    "git_commit": "unknown",
+    "config_hash": "13aa1b0a2689",
+    "checkpoint": "/work/out/final_Av.pt",
+    "device": "cuda",
+    "host": "fsr-extra-av-plain-0",
+    "python": "3.11.13",
+    "timestamp": "2026-11-13T01:06:02Z"
+  }
+}
+task sweep finished OK  01:32:50
+==============================================================
+ task sweep  run Av  2026-11-13T05:25:45Z  host fsr-robust-av-plain-jpeg30-0
+==============================================================
+  installing python packages (no pip cache on the volume; this repeats per container)
+==============================================================
+ task sweep  run Av  2026-11-13T05:26:29Z  host fsr-robust-av-plain-noise10-0
+==============================================================
+  installing python packages (no pip cache on the volume; this repeats per container)
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+  DIV2K_train_HR: 800 images
+  DIV2K_valid_HR: 100 images
+  Set5: 5 images
+  Set14: 14 images
+  BSD100: 100 images
+  Urban100: 100 images
+  GPU        NVIDIA A10 (sm_86)
+  torch      2.8.0+cu128  built for CUDA 12.8
+  matmul     ok
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+  DIV2K_train_HR: 800 images
+  DIV2K_valid_HR: 100 images
+  Set5: 5 images
+  Set14: 14 images
+  BSD100: 100 images
+  Urban100: 100 images
+  GPU        NVIDIA A10 (sm_86)
+  torch      2.8.0+cu128  built for CUDA 12.8
+  matmul     ok
+
+  device        cuda
+  checkpoint    /work/out/final_Av.pt (step 199999, EMA weights)
+  arm           plain
+  strengths     [0.4, 1.0]
+  seeds         [0, 1, 2]
+  datasets      ['bsd100']
+  shard         0/1
+  config hash   a25b69112766
+
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+/opt/conda/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/opt/conda/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /opt/conda/lib/python3.11/site-packages/lpips/weights/v0.1/alex.pth
+  [10/100] done 10 skipped 0 failed 0  414 groups/h  eta 0.2h
+  [20/100] done 20 skipped 0 failed 0  413 groups/h  eta 0.2h
+
+  device        cuda
+  checkpoint    /work/out/final_Av.pt (step 199999, EMA weights)
+  arm           plain
+  strengths     [0.4, 1.0]
+  seeds         [0, 1, 2]
+  datasets      ['bsd100']
+  shard         0/1
+  config hash   a25b69112766
+
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+/opt/conda/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/opt/conda/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /opt/conda/lib/python3.11/site-packages/lpips/weights/v0.1/alex.pth
+  [30/100] done 30 skipped 0 failed 0  413 groups/h  eta 0.2h
+  [10/100] done 10 skipped 0 failed 0  411 groups/h  eta 0.2h
+  [40/100] done 40 skipped 0 failed 0  413 groups/h  eta 0.1h
+  [20/100] done 20 skipped 0 failed 0  407 groups/h  eta 0.2h
+  [50/100] done 50 skipped 0 failed 0  412 groups/h  eta 0.1h
+  [30/100] done 30 skipped 0 failed 0  405 groups/h  eta 0.2h
+  [60/100] done 60 skipped 0 failed 0  412 groups/h  eta 0.1h
+  [40/100] done 40 skipped 0 failed 0  405 groups/h  eta 0.1h
+  [70/100] done 70 skipped 0 failed 0  412 groups/h  eta 0.1h
+  [50/100] done 50 skipped 0 failed 0  405 groups/h  eta 0.1h
+  [80/100] done 80 skipped 0 failed 0  411 groups/h  eta 0.0h
+  [60/100] done 60 skipped 0 failed 0  405 groups/h  eta 0.1h
+  [90/100] done 90 skipped 0 failed 0  411 groups/h  eta 0.0h
+  [70/100] done 70 skipped 0 failed 0  406 groups/h  eta 0.1h
+  [100/100] done 100 skipped 0 failed 0  412 groups/h  eta 0.0h
+
+{
+  "shard": "0/1",
+  "assigned": 100,
+  "completed": 100,
+  "skipped_existing": 0,
+  "failed": 0,
+  "seconds": 874.5966442530043,
+  "provenance": {
+    "git_commit": "unknown",
+    "config_hash": "a25b69112766",
+    "checkpoint": "/work/out/final_Av.pt",
+    "device": "cuda",
+    "host": "fsr-robust-av-plain-noise10-0",
+    "python": "3.11.13",
+    "timestamp": "2026-11-13T05:31:32Z"
+  }
+}
+task sweep finished OK  05:46:58
+  [80/100] done 80 skipped 0 failed 0  406 groups/h  eta 0.0h
+  [90/100] done 90 skipped 0 failed 0  406 groups/h  eta 0.0h
+  [100/100] done 100 skipped 0 failed 0  406 groups/h  eta 0.0h
+
+{
+  "shard": "0/1",
+  "assigned": 100,
+  "completed": 100,
+  "skipped_existing": 0,
+  "failed": 0,
+  "seconds": 887.0750345950946,
+  "provenance": {
+    "git_commit": "unknown",
+    "config_hash": "a25b69112766",
+    "checkpoint": "/work/out/final_Av.pt",
+    "device": "cuda",
+    "host": "fsr-robust-av-plain-jpeg30-0",
+    "python": "3.11.13",
+    "timestamp": "2026-11-13T05:35:19Z"
+  }
+}
+task sweep finished OK  05:50:55
+==============================================================
+ task sweep  run Av  2026-11-14T16:59:57Z  host fsr-fig-av-plain-0
+==============================================================
+  installing python packages (no pip cache on the volume; this repeats per container)
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+  DIV2K_train_HR: 800 images
+  DIV2K_valid_HR: 100 images
+  Set5: 5 images
+  Set14: 14 images
+  BSD100: 100 images
+  Urban100: 100 images
+  GPU        NVIDIA GeForce RTX 3090 (sm_86)
+  torch      2.8.0+cu128  built for CUDA 12.8
+  matmul     ok
+
+  device        cuda
+  checkpoint    /work/out/final_Av.pt (step 199999, EMA weights)
+  arm           plain
+  strengths     [0.6, 1.0]
+  seeds         [0, 1]
+  datasets      ['bsd100', 'urban100']
+  shard         0/1
+  config hash   60fd7531502f
+
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+/opt/conda/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/opt/conda/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /opt/conda/lib/python3.11/site-packages/lpips/weights/v0.1/alex.pth
+  [10/16] done 10 skipped 0 failed 0  369 groups/h  eta 0.0h
+  [16/16] done 16 skipped 0 failed 0  195 groups/h  eta 0.0h
+
+{
+  "shard": "0/1",
+  "assigned": 16,
+  "completed": 16,
+  "skipped_existing": 0,
+  "failed": 0,
+  "seconds": 294.73124444900003,
+  "provenance": {
+    "git_commit": "unknown",
+    "config_hash": "60fd7531502f",
+    "checkpoint": "/work/out/final_Av.pt",
+    "device": "cuda",
+    "host": "fsr-fig-av-plain-0",
+    "python": "3.11.13",
+    "timestamp": "2026-11-14T17:01:18Z"
+  }
+}
+task sweep finished OK  17:06:17

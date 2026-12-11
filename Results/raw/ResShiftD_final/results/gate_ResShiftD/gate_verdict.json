@@ -1,0 +1,51 @@
+{
+ "gate": "PASS",
+ "ok": true,
+ "checks": [
+  {
+   "name": "driver exited cleanly",
+   "ok": true,
+   "detail": "exit code 0"
+  },
+  {
+   "name": "all result files written",
+   "ok": true,
+   "detail": "30/30"
+  },
+  {
+   "name": "all metrics finite",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "plain s=1 LPIPS matches the Mac run",
+   "ok": true,
+   "detail": "0.1825 vs 0.1783 (tol 0.03)"
+  },
+  {
+   "name": "LPIPS falls with strength: s=0 > s=0.5 > s=1 (plain)",
+   "ok": true,
+   "detail": "0.507 > 0.388 > 0.183"
+  },
+  {
+   "name": "back-projection raises LR consistency by >=10 dB at s=1",
+   "ok": true,
+   "detail": "plain 43.3 dB, bp 78.2 dB"
+  },
+  {
+   "name": "bp LPIPS vs plain at s=1 (informational, not blocking)",
+   "ok": true,
+   "detail": "bp 0.2298, plain 0.1825, diff +0.0473"
+  },
+  {
+   "name": "seconds recorded (>0)",
+   "ok": true,
+   "detail": "mean 1.73 s/img"
+  },
+  {
+   "name": "GPU recorded in provenance",
+   "ok": true,
+   "detail": "NVIDIA GeForce RTX 3090"
+  }
+ ]
+}

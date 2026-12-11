@@ -1,0 +1,60 @@
+# Gate 3: can the model memorise 10 images? About an hour on one GPU.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: fsr-gate3
+spec:
+  backoffLimit: 6
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: main
+          image: pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime
+          command: ["bash", "/work/faithful-sr/scripts/nrp_run.sh", "gate3"]
+          env:
+            - name: PYTHONUNBUFFERED
+              value: "1"
+            - name: RUN
+              value: "A"
+            - name: SEED
+              value: "0"
+            - name: GATE3_STEPS
+              value: "3000"
+            - name: GATE3_BATCH
+              value: "8"
+            - name: GATE3_AMP
+              value: "off"
+          resources:
+            requests:
+              nvidia.com/gpu: "1"
+              cpu: "2"
+              memory: 8Gi
+            limits:
+              nvidia.com/gpu: "1"
+              cpu: "2"
+              memory: 8Gi
+          volumeMounts:
+            - name: work
+              mountPath: /work
+            - name: dshm
+              mountPath: /dev/shm
+      volumes:
+        - name: work
+          persistentVolumeClaim:
+            claimName: fsr-data
+        - name: dshm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 8Gi
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: nvidia.com/gpu.product
+                    operator: NotIn
+                    values:
+                      - NVIDIA-GeForce-GTX-1080-Ti
+                      - NVIDIA-TITAN-Xp
+                      - NVIDIA-A100-80GB-PCIe-MIG-1g.10gb

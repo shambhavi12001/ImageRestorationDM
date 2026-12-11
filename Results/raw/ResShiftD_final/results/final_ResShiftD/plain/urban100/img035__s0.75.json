@@ -1,0 +1,84 @@
+{
+ "dataset": "urban100",
+ "image": "img035",
+ "strength": 0.75,
+ "t0": 3,
+ "nfe": 3,
+ "back_projection": false,
+ "n_seeds": 5,
+ "per_seed": [
+  {
+   "seed": 0,
+   "psnr": 28.773641761336556,
+   "ssim": 0.8681257794257934,
+   "lr_consistency": 43.73717081854454,
+   "seconds": 0.9849439595959597,
+   "lpips": 0.10259845852851868
+  },
+  {
+   "seed": 1,
+   "psnr": 28.66053320991879,
+   "ssim": 0.8669297400390652,
+   "lr_consistency": 43.508943621823086,
+   "seconds": 0.9847203737373736,
+   "lpips": 0.10987668484449387
+  },
+  {
+   "seed": 2,
+   "psnr": 28.58517456027861,
+   "ssim": 0.8654533723920573,
+   "lr_consistency": 43.50836498119422,
+   "seconds": 0.9866064646464645,
+   "lpips": 0.11468405276536942
+  },
+  {
+   "seed": 3,
+   "psnr": 28.51739185542669,
+   "ssim": 0.8645027328887847,
+   "lr_consistency": 43.598422924344135,
+   "seconds": 0.989783393939394,
+   "lpips": 0.11930248886346817
+  },
+  {
+   "seed": 4,
+   "psnr": 28.774318024245666,
+   "ssim": 0.8694259938364143,
+   "lr_consistency": 43.50841934336774,
+   "seconds": 0.9909234646464646,
+   "lpips": 0.10386897623538971
+  }
+ ],
+ "mean": {
+  "psnr": 28.662211882241262,
+  "ssim": 0.866887523716423,
+  "lr_consistency": 43.57226433785474,
+  "seconds": 0.9873955313131313,
+  "lpips": 0.11006613224744796
+ },
+ "cross_seed_std": 0.009435440255384361,
+ "hr_shape": [
+  688,
+  1024,
+  3
+ ],
+ "model": "resshift_bicsrx4_s4",
+ "provenance": {
+  "model": "resshift_bicsrx4_s4",
+  "resshift_commit": "bb03b7d",
+  "resshift_device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "FSR_CROP": "",
+  "FSR_LR_DEG": "",
+  "strength_def": "s=k/4: last k of 4 steps, entered at x_{k-1} = z_y + kappa*sqrt(eta_{k-1})*eps",
+  "bp_def": "per step: decode z0_hat, x0 <- x0 - H^+(H x0 - y) (our BicubicOperator), re-encode, redo the step with the same noise; plus one pixel projection of the decoded output",
+  "seconds_note": "GPU-synchronised sampling seconds per image, model loading excluded",
+  "note": "LR made with our degradation; output scored with our metrics"
+ }
+}

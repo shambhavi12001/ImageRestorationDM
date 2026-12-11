@@ -1,0 +1,722 @@
+
+===== seed 0 k=1 bp=0 2026-12-06 19:32:44 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmpshlby616/lr -o /tmp/tmpshlby616/out_seed0 --task bicsr --scale 4 --seed 0 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=1 bp=0 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Traceback (most recent call last):
+  File "/work/faithful-sr/scripts/resshift_on_device.py", line 258, in <module>
+    runpy.run_path(os.path.join(rs_dir, "inference_resshift.py"), run_name="__main__")
+  File "<frozen runpy>", line 291, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/work/resshift/inference_resshift.py", line 206, in <module>
+    main()
+  File "/work/resshift/inference_resshift.py", line 179, in main
+    resshift_sampler = ResShiftSampler(
+                       ^^^^^^^^^^^^^^^^
+  File "/work/resshift/sampler.py", line 57, in __init__
+    self.build_model()
+  File "/work/resshift/sampler.py", line 90, in build_model
+    model = util_common.instantiate_from_config(self.configs.model).cuda()
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1082, in cuda
+    return self._apply(lambda t: t.cuda(device))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 928, in _apply
+    module._apply(fn)
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 928, in _apply
+    module._apply(fn)
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 955, in _apply
+    param_applied = fn(param)
+                    ^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/nn/modules/module.py", line 1082, in <lambda>
+    return self._apply(lambda t: t.cuda(device))
+                                 ^^^^^^^^^^^^^^
+  File "/opt/conda/lib/python3.11/site-packages/torch/cuda/__init__.py", line 412, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: CUDA unknown error - this may be due to an incorrectly set up environment, e.g. changing env variable CUDA_VISIBLE_DEVICES after program start. Setting the available devices to be zero.
+
+===== seed 0 k=1 bp=0 2026-12-06 19:56:21 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmplojtrp24/lr -o /tmp/tmplojtrp24/out_seed0 --task bicsr --scale 4 --seed 0 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=1 bp=0 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmplojtrp24/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmplojtrp24/out_seed0
+
+===== seed 1 k=1 bp=0 2026-12-06 19:57:58 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmplojtrp24/lr -o /tmp/tmplojtrp24/out_seed1 --task bicsr --scale 4 --seed 1 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=1 bp=0 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmplojtrp24/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmplojtrp24/out_seed1
+
+===== seed 2 k=1 bp=0 2026-12-06 19:58:43 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmplojtrp24/lr -o /tmp/tmplojtrp24/out_seed2 --task bicsr --scale 4 --seed 2 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=1 bp=0 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmplojtrp24/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmplojtrp24/out_seed2
+
+===== seed 3 k=1 bp=0 2026-12-06 19:59:28 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmplojtrp24/lr -o /tmp/tmplojtrp24/out_seed3 --task bicsr --scale 4 --seed 3 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=1 bp=0 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmplojtrp24/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmplojtrp24/out_seed3
+
+===== seed 4 k=1 bp=0 2026-12-06 20:00:13 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmplojtrp24/lr -o /tmp/tmplojtrp24/out_seed4 --task bicsr --scale 4 --seed 4 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=1 bp=0 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmplojtrp24/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmplojtrp24/out_seed4
+
+===== seed 0 k=2 bp=0 2026-12-06 20:01:05 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmporrg4ilc/lr -o /tmp/tmporrg4ilc/out_seed0 --task bicsr --scale 4 --seed 0 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=2 bp=0 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmporrg4ilc/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmporrg4ilc/out_seed0
+
+===== seed 1 k=2 bp=0 2026-12-06 20:01:54 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmporrg4ilc/lr -o /tmp/tmporrg4ilc/out_seed1 --task bicsr --scale 4 --seed 1 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=2 bp=0 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmporrg4ilc/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmporrg4ilc/out_seed1
+
+===== seed 2 k=2 bp=0 2026-12-06 20:02:43 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmporrg4ilc/lr -o /tmp/tmporrg4ilc/out_seed2 --task bicsr --scale 4 --seed 2 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=2 bp=0 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmporrg4ilc/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmporrg4ilc/out_seed2
+
+===== seed 3 k=2 bp=0 2026-12-06 20:03:31 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmporrg4ilc/lr -o /tmp/tmporrg4ilc/out_seed3 --task bicsr --scale 4 --seed 3 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=2 bp=0 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmporrg4ilc/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmporrg4ilc/out_seed3
+
+===== seed 4 k=2 bp=0 2026-12-06 20:04:18 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmporrg4ilc/lr -o /tmp/tmporrg4ilc/out_seed4 --task bicsr --scale 4 --seed 4 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=2 bp=0 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmporrg4ilc/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmporrg4ilc/out_seed4
+
+===== seed 0 k=3 bp=0 2026-12-06 20:05:13 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmpd761lyo5/lr -o /tmp/tmpd761lyo5/out_seed0 --task bicsr --scale 4 --seed 0 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=3 bp=0 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmpd761lyo5/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmpd761lyo5/out_seed0
+
+===== seed 1 k=3 bp=0 2026-12-06 20:06:02 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmpd761lyo5/lr -o /tmp/tmpd761lyo5/out_seed1 --task bicsr --scale 4 --seed 1 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=3 bp=0 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmpd761lyo5/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmpd761lyo5/out_seed1
+
+===== seed 2 k=3 bp=0 2026-12-06 20:06:51 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmpd761lyo5/lr -o /tmp/tmpd761lyo5/out_seed2 --task bicsr --scale 4 --seed 2 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=3 bp=0 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmpd761lyo5/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmpd761lyo5/out_seed2
+
+===== seed 3 k=3 bp=0 2026-12-06 20:07:40 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmpd761lyo5/lr -o /tmp/tmpd761lyo5/out_seed3 --task bicsr --scale 4 --seed 3 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=3 bp=0 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmpd761lyo5/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmpd761lyo5/out_seed3
+
+===== seed 4 k=3 bp=0 2026-12-06 20:08:29 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmpd761lyo5/lr -o /tmp/tmpd761lyo5/out_seed4 --task bicsr --scale 4 --seed 4 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=3 bp=0 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmpd761lyo5/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmpd761lyo5/out_seed4
+
+===== seed 0 k=4 bp=0 2026-12-06 20:09:22 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmpk78e4eao/lr -o /tmp/tmpk78e4eao/out_seed0 --task bicsr --scale 4 --seed 0 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=all (full chain) bp=0 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmpk78e4eao/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmpk78e4eao/out_seed0
+
+===== seed 1 k=4 bp=0 2026-12-06 20:10:12 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmpk78e4eao/lr -o /tmp/tmpk78e4eao/out_seed1 --task bicsr --scale 4 --seed 1 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=all (full chain) bp=0 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmpk78e4eao/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmpk78e4eao/out_seed1
+
+===== seed 2 k=4 bp=0 2026-12-06 20:11:02 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmpk78e4eao/lr -o /tmp/tmpk78e4eao/out_seed2 --task bicsr --scale 4 --seed 2 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=all (full chain) bp=0 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmpk78e4eao/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmpk78e4eao/out_seed2
+
+===== seed 3 k=4 bp=0 2026-12-06 20:11:53 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmpk78e4eao/lr -o /tmp/tmpk78e4eao/out_seed3 --task bicsr --scale 4 --seed 3 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=all (full chain) bp=0 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmpk78e4eao/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmpk78e4eao/out_seed3
+
+===== seed 4 k=4 bp=0 2026-12-06 20:12:43 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmpk78e4eao/lr -o /tmp/tmpk78e4eao/out_seed4 --task bicsr --scale 4 --seed 4 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=all (full chain) bp=0 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmpk78e4eao/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmpk78e4eao/out_seed4
+
+===== seed 0 k=1 bp=1 2026-12-06 20:13:40 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmpsn9ghog6/lr -o /tmp/tmpsn9ghog6/out_seed0 --task bicsr --scale 4 --seed 0 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=1 bp=1 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmpsn9ghog6/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmpsn9ghog6/out_seed0
+
+===== seed 1 k=1 bp=1 2026-12-06 20:14:46 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmpsn9ghog6/lr -o /tmp/tmpsn9ghog6/out_seed1 --task bicsr --scale 4 --seed 1 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=1 bp=1 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmpsn9ghog6/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmpsn9ghog6/out_seed1
+
+===== seed 2 k=1 bp=1 2026-12-06 20:15:51 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmpsn9ghog6/lr -o /tmp/tmpsn9ghog6/out_seed2 --task bicsr --scale 4 --seed 2 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=1 bp=1 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmpsn9ghog6/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmpsn9ghog6/out_seed2
+
+===== seed 3 k=1 bp=1 2026-12-06 20:16:57 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmpsn9ghog6/lr -o /tmp/tmpsn9ghog6/out_seed3 --task bicsr --scale 4 --seed 3 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=1 bp=1 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmpsn9ghog6/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmpsn9ghog6/out_seed3
+
+===== seed 4 k=1 bp=1 2026-12-06 20:18:03 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmpsn9ghog6/lr -o /tmp/tmpsn9ghog6/out_seed4 --task bicsr --scale 4 --seed 4 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=1 bp=1 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmpsn9ghog6/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmpsn9ghog6/out_seed4
+
+===== seed 0 k=2 bp=1 2026-12-06 20:19:13 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmp9vagshvm/lr -o /tmp/tmp9vagshvm/out_seed0 --task bicsr --scale 4 --seed 0 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=2 bp=1 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmp9vagshvm/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmp9vagshvm/out_seed0
+
+===== seed 1 k=2 bp=1 2026-12-06 20:20:40 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmp9vagshvm/lr -o /tmp/tmp9vagshvm/out_seed1 --task bicsr --scale 4 --seed 1 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=2 bp=1 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmp9vagshvm/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmp9vagshvm/out_seed1
+
+===== seed 2 k=2 bp=1 2026-12-06 20:22:08 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmp9vagshvm/lr -o /tmp/tmp9vagshvm/out_seed2 --task bicsr --scale 4 --seed 2 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=2 bp=1 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmp9vagshvm/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmp9vagshvm/out_seed2
+
+===== seed 3 k=2 bp=1 2026-12-06 20:23:35 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmp9vagshvm/lr -o /tmp/tmp9vagshvm/out_seed3 --task bicsr --scale 4 --seed 3 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=2 bp=1 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmp9vagshvm/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmp9vagshvm/out_seed3
+
+===== seed 4 k=2 bp=1 2026-12-06 20:25:01 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmp9vagshvm/lr -o /tmp/tmp9vagshvm/out_seed4 --task bicsr --scale 4 --seed 4 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=2 bp=1 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmp9vagshvm/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmp9vagshvm/out_seed4
+
+===== seed 0 k=3 bp=1 2026-12-06 20:26:34 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmpannqiz3a/lr -o /tmp/tmpannqiz3a/out_seed0 --task bicsr --scale 4 --seed 0 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=3 bp=1 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmpannqiz3a/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmpannqiz3a/out_seed0
+
+===== seed 1 k=3 bp=1 2026-12-06 20:28:23 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmpannqiz3a/lr -o /tmp/tmpannqiz3a/out_seed1 --task bicsr --scale 4 --seed 1 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=3 bp=1 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmpannqiz3a/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmpannqiz3a/out_seed1
+
+===== seed 2 k=3 bp=1 2026-12-06 20:30:13 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmpannqiz3a/lr -o /tmp/tmpannqiz3a/out_seed2 --task bicsr --scale 4 --seed 2 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=3 bp=1 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmpannqiz3a/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmpannqiz3a/out_seed2
+
+===== seed 3 k=3 bp=1 2026-12-06 20:32:03 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmpannqiz3a/lr -o /tmp/tmpannqiz3a/out_seed3 --task bicsr --scale 4 --seed 3 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=3 bp=1 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmpannqiz3a/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmpannqiz3a/out_seed3
+
+===== seed 4 k=3 bp=1 2026-12-06 20:33:52 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmpannqiz3a/lr -o /tmp/tmpannqiz3a/out_seed4 --task bicsr --scale 4 --seed 4 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=3 bp=1 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmpannqiz3a/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmpannqiz3a/out_seed4
+
+===== seed 0 k=4 bp=1 2026-12-06 20:35:46 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmpakm0ju89/lr -o /tmp/tmpakm0ju89/out_seed0 --task bicsr --scale 4 --seed 0 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=all (full chain) bp=1 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmpakm0ju89/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmpakm0ju89/out_seed0
+
+===== seed 1 k=4 bp=1 2026-12-06 20:37:59 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmpakm0ju89/lr -o /tmp/tmpakm0ju89/out_seed1 --task bicsr --scale 4 --seed 1 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=all (full chain) bp=1 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmpakm0ju89/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmpakm0ju89/out_seed1
+
+===== seed 2 k=4 bp=1 2026-12-06 20:40:10 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmpakm0ju89/lr -o /tmp/tmpakm0ju89/out_seed2 --task bicsr --scale 4 --seed 2 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=all (full chain) bp=1 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmpakm0ju89/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmpakm0ju89/out_seed2
+
+===== seed 3 k=4 bp=1 2026-12-06 20:42:22 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmpakm0ju89/lr -o /tmp/tmpakm0ju89/out_seed3 --task bicsr --scale 4 --seed 3 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=all (full chain) bp=1 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmpakm0ju89/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmpakm0ju89/out_seed3
+
+===== seed 4 k=4 bp=1 2026-12-06 20:44:36 $ /opt/conda/bin/python /work/faithful-sr/scripts/resshift_on_device.py -i /tmp/tmpakm0ju89/lr -o /tmp/tmpakm0ju89/out_seed4 --task bicsr --scale 4 --seed 4 --chop_size 512 --bs 1
+No module 'xformers'. Proceeding without it.
+[resshift_on_device] device=cuda precision=fp16-autocast steps=all (full chain) bp=1 slice_attn=1 torch=2.8.0+cu128
+Chopping size/stride: 512/448
+Building the diffusion model with length: 4...
+/opt/conda/lib/python3.11/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/opt/conda/lib/python3.11/site-packages/torch/functional.py:554: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /pytorch/aten/src/ATen/native/TensorShape.cpp:4322.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading Diffusion model from weights/resshift_bicsrx4_s4.pth...
+Working with z of shape (1, 3, 64, 64) = 12288 dimensions.
+Loading AutoEncoder model from weights/autoencoder_vq_f4.pth...
+Find 20 images in /tmp/tmpakm0ju89/lr
+/work/resshift/sampler.py:256: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with context():
+Processing done, enjoy the results in /tmp/tmpakm0ju89/out_seed4

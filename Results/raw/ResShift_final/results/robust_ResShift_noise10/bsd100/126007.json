@@ -1,0 +1,61 @@
+{
+ "dataset": "bsd100",
+ "image": "126007",
+ "model": "ResShift",
+ "psnr": 24.462540053677895,
+ "ssim": 0.39293906962811304,
+ "lr_consistency": 36.48963275514945,
+ "seconds": 1.8559582027834647,
+ "lpips": 0.6811757286389669,
+ "n_seeds": 3,
+ "per_seed": [
+  {
+   "seed": 0,
+   "psnr": 24.333762749253008,
+   "ssim": 0.383651163468263,
+   "lr_consistency": 36.20313222401893,
+   "seconds": 1.8364693312498275,
+   "lpips": 0.6858655214309692
+  },
+  {
+   "seed": 1,
+   "psnr": 24.839457542027993,
+   "ssim": 0.42101196123054924,
+   "lr_consistency": 36.79300538149243,
+   "seconds": 1.8618595146006556,
+   "lpips": 0.6656559705734253
+  },
+  {
+   "seed": 2,
+   "psnr": 24.214399869752683,
+   "ssim": 0.3741540841855269,
+   "lr_consistency": 36.472760659936995,
+   "seconds": 1.8695457624999108,
+   "lpips": 0.6920056939125061
+  }
+ ],
+ "cross_seed_std": 0.03459231947552641,
+ "hr_shape": [
+  320,
+  480,
+  3
+ ],
+ "provenance": {
+  "model": "ResShift",
+  "weights": "resshift_bicsrx4_s4.pth",
+  "resshift_commit": "bb03b7d",
+  "nfe": 4,
+  "resshift_device": "mps",
+  "resshift_precision": "fp32",
+  "lpips_device": "cpu",
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "FSR_CROP": "",
+  "FSR_LR_DEG": "noise10",
+  "seconds_note": "wall clock per image on this device, includes model loading per chunk",
+  "note": "LR made with our degradation; output scored with our metrics"
+ }
+}

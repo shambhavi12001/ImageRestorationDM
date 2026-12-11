@@ -1,0 +1,193 @@
+==============================================================
+ task edsr-final  run EDSR  2026-11-11T09:01:49Z  host fsr-edsr-final-7v8nd
+==============================================================
+  installing python packages (no pip cache on the volume; this repeats per container)
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+  DIV2K_train_HR: 800 images
+  DIV2K_valid_HR: 100 images
+  Set5: 5 images
+  Set14: 14 images
+  BSD100: 100 images
+  Urban100: 100 images
+  GPU        NVIDIA L4 (sm_89)
+  torch      2.8.0+cu128  built for CUDA 12.8
+  matmul     ok
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+/opt/conda/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/opt/conda/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /opt/conda/lib/python3.11/site-packages/lpips/weights/v0.1/alex.pth
+  bsd100 10/100  done 10 skipped 0
+  bsd100 20/100  done 20 skipped 0
+  bsd100 30/100  done 30 skipped 0
+  bsd100 40/100  done 40 skipped 0
+  bsd100 50/100  done 50 skipped 0
+  bsd100 60/100  done 60 skipped 0
+  bsd100 70/100  done 70 skipped 0
+  bsd100 80/100  done 80 skipped 0
+  bsd100 90/100  done 90 skipped 0
+  bsd100 100/100  done 100 skipped 0
+  urban100 10/100  done 110 skipped 0
+  urban100 20/100  done 120 skipped 0
+  urban100 30/100  done 130 skipped 0
+  urban100 40/100  done 140 skipped 0
+  urban100 50/100  done 150 skipped 0
+  urban100 60/100  done 160 skipped 0
+  urban100 70/100  done 170 skipped 0
+  urban100 80/100  done 180 skipped 0
+  urban100 90/100  done 190 skipped 0
+  urban100 100/100  done 200 skipped 0
+
+  EDSR finished: 200 written, 0 already present
+task edsr-final finished OK  09:04:58
+==============================================================
+ task edsr-final  run EDSR  2026-11-13T04:35:47Z  host fsr-extra-edsr-vm8n4
+==============================================================
+  installing python packages (no pip cache on the volume; this repeats per container)
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+  DIV2K_train_HR: 800 images
+  DIV2K_valid_HR: 100 images
+  Set5: 5 images
+  Set14: 14 images
+  BSD100: 100 images
+  Urban100: 100 images
+  GPU        NVIDIA GeForce RTX 3090 (sm_86)
+  torch      2.8.0+cu128  built for CUDA 12.8
+  matmul     ok
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+/opt/conda/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/opt/conda/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /opt/conda/lib/python3.11/site-packages/lpips/weights/v0.1/alex.pth
+  set14 5/14  done 10 skipped 0
+
+  EDSR finished: 19 written, 0 already present
+task edsr-final finished OK  04:37:48
+==============================================================
+ task edsr-final  run EDSR  2026-11-14T16:38:18Z  host fsr-bdiv-edsr-djwvn
+==============================================================
+  installing python packages (no pip cache on the volume; this repeats per container)
+==============================================================
+ task edsr-final  run EDSR  2026-11-14T16:38:19Z  host fsr-brob-edsr-blur10-xrvhp
+==============================================================
+  installing python packages (no pip cache on the volume; this repeats per container)
+==============================================================
+ task edsr-final  run EDSR  2026-11-14T16:38:24Z  host fsr-brob-edsr-jpeg30-b64vg
+==============================================================
+==============================================================
+ task edsr-final  run EDSR  2026-11-14T16:38:24Z  host fsr-brob-edsr-noise10-5p8qn
+==============================================================
+  installing python packages (no pip cache on the volume; this repeats per container)
+  installing python packages (no pip cache on the volume; this repeats per container)
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+  DIV2K_train_HR: 800 images
+  DIV2K_valid_HR: 100 images
+  Set5: 5 images
+  DIV2K_train_HR: 800 images
+  Set14: 14 images
+  BSD100: 100 images
+  Urban100: 100 images
+  DIV2K_valid_HR: 100 images
+  Set5: 5 images
+  Set14: 14 images
+  BSD100: 100 images
+  Urban100: 100 images
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+  DIV2K_train_HR: 800 images
+  DIV2K_valid_HR: 100 images
+  Set5: 5 images
+  Set14: 14 images
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+  DIV2K_train_HR: 800 images
+  DIV2K_valid_HR: 100 images
+  Set5: 5 images
+  Set14: 14 images
+ A10 (sm_86)
+  torch      2.8.0+cu128  built for CUDA 12.8
+  BSD100: 100 images
+  Urban100: 100 images
+ 2.8.0+cu128  built for CUDA 12.8
+  torch      2.8.0+cu128  built for CUDA 12.8
+  matmul     ok
+  matmul     ok
+  GPU        NVIDIA A10 (sm_86)
+  torch      2.8.0+cu128  built for CUDA 12.8
+  matmul     ok
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+/opt/conda/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/opt/conda/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /opt/conda/lib/python3.11/site-packages/lpips/weights/v0.1/alex.pth
+  bsd100 10/50  done 10 skipped 0
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+/opt/conda/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/opt/conda/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /opt/conda/lib/python3.11/site-packages/lpips/weights/v0.1/alex.pth
+/opt/conda/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/opt/conda/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /opt/conda/lib/python3.11/site-packages/lpips/weights/v0.1/alex.pth
+  bsd100 20/50  done 20 skipped 0
+  bsd100 10/50  done 10 skipped 0
+  bsd100 20/50  done 20 skipped 0
+  bsd100 30/50  done 30 skipped 0
+  bsd100 30/50  done 30 skipped 0
+  bsd100 40/50  done 40 skipped 0
+  bsd100 40/50  done 40 skipped 0
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+/opt/conda/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/opt/conda/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+  bsd100 50/50  done 50 skipped 0
+
+  EDSR finished: 50 written, 0 already present
+  bsd100 50/50  done 50 skipped 0
+
+  EDSR finished: 50 written, 0 already present
+Loading model from: /opt/conda/lib/python3.11/site-packages/lpips/weights/v0.1/alex.pth
+task edsr-final finished OK  16:40:34
+  div2k_val 10/20  done 10 skipped 0
+  bsd100 10/50  done 10 skipped 0
+  bsd100 20/50  done 20 skipped 0
+  div2k_val 20/20  done 20 skipped 0
+
+  EDSR finished: 20 written, 0 already present
+task edsr-final finished OK  16:40:58
+  bsd100 30/50  done 30 skipped 0
+  bsd100 40/50  done 40 skipped 0
+  bsd100 50/50  done 50 skipped 0
+
+  EDSR finished: 50 written, 0 already present
+task edsr-final finished OK  16:41:20
+==============================================================
+ task edsr-final  run EDSR  2026-11-14T17:11:49Z  host fsr-fig-edsr-zqhxt
+==============================================================
+  installing python packages (no pip cache on the volume; this repeats per container)
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+  DIV2K_train_HR: 800 images
+  DIV2K_valid_HR: 100 images
+  Set5: 5 images
+  Set14: 14 images
+  BSD100: 100 images
+  Urban100: 100 images
+  GPU        NVIDIA A10 (sm_86)
+  torch      2.8.0+cu128  built for CUDA 12.8
+  matmul     ok
+Setting up [LPIPS] perceptual loss: trunk [alex], v[0.1], spatial [off]
+/opt/conda/lib/python3.11/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/opt/conda/lib/python3.11/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=AlexNet_Weights.IMAGENET1K_V1`. You can also use `weights=AlexNet_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+Loading model from: /opt/conda/lib/python3.11/site-packages/lpips/weights/v0.1/alex.pth
+
+  EDSR finished: 8 written, 0 already present
+task edsr-final finished OK  17:12:25

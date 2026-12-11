@@ -1,0 +1,82 @@
+# DIV2K validation (first 20, 1024 centre crop), run Av1, bp arm, 6 strengths x 5 seeds, 5 shards. Same as A and Av.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: fsr-d2k-av1-bp
+spec:
+  backoffLimit: 20
+  completions: 5
+  parallelism: 5
+  completionMode: Indexed
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: main
+          image: pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime
+          command: ["bash", "/work/faithful-sr/scripts/nrp_run.sh", "sweep"]
+          env:
+            - name: PYTHONUNBUFFERED
+              value: "1"
+            - name: RUN
+              value: "Av1"
+            - name: ARM
+              value: "bp"
+            - name: CHECKPOINT
+              value: "/work/out/final_Av1.pt"
+            - name: RESULTS
+              value: "/work/results/final_Av1"
+            - name: NUM_SHARDS
+              value: "5"
+            - name: DATASETS
+              value: "div2k_val"
+            - name: SAVE_IMAGES
+              value: "0"
+            - name: LIMIT
+              value: "20"
+            - name: FSR_CROP
+              value: "1024"
+          resources:
+            requests:
+              nvidia.com/gpu: "1"
+              cpu: "6"
+              memory: 24Gi
+            limits:
+              nvidia.com/gpu: "1"
+              cpu: "6"
+              memory: 24Gi
+          volumeMounts:
+            - name: work
+              mountPath: /work
+            - name: dshm
+              mountPath: /dev/shm
+      volumes:
+        - name: work
+          persistentVolumeClaim:
+            claimName: fsr-data
+        - name: dshm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 8Gi
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: nvidia.com/gpu.product
+                    operator: In
+                    values:
+                      - NVIDIA-GeForce-RTX-3090
+                      - NVIDIA-A10
+                      - NVIDIA-L40
+                      - NVIDIA-RTX-A6000
+                      - NVIDIA-L40S
+                      - NVIDIA-GeForce-RTX-4090
+                      - NVIDIA-L4
+                      - NVIDIA-RTX-A5000
+                  # If a pod dies with UnexpectedAdmissionError ("GPU is lost") on one node,
+                  # remove the leading # of the next four lines and put that node's name in.
+                  # - key: kubernetes.io/hostname
+                  #   operator: NotIn
+                  #   values:
+                  #     - NODE-NAME-HERE

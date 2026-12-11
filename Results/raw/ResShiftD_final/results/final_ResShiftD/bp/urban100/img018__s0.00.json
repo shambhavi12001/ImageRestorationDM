@@ -1,0 +1,52 @@
+{
+ "dataset": "urban100",
+ "image": "img018",
+ "strength": 0.0,
+ "t0": 0,
+ "nfe": 0,
+ "back_projection": true,
+ "n_seeds": 1,
+ "per_seed": [
+  {
+   "seed": 0,
+   "psnr": 24.848772704129075,
+   "ssim": 0.6182146225973953,
+   "lr_consistency": 37.624025641713835,
+   "seconds": 0.0,
+   "lpips": 0.5401039123535156
+  }
+ ],
+ "mean": {
+  "psnr": 24.848772704129075,
+  "ssim": 0.6182146225973953,
+  "lr_consistency": 37.624025641713835,
+  "seconds": 0.0,
+  "lpips": 0.5401039123535156
+ },
+ "cross_seed_std": null,
+ "hr_shape": [
+  768,
+  1024,
+  3
+ ],
+ "model": "resshift_bicsrx4_s4",
+ "provenance": {
+  "model": "resshift_bicsrx4_s4",
+  "resshift_commit": "bb03b7d",
+  "resshift_device": "cuda",
+  "gpu": "NVIDIA A10",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "FSR_CROP": "",
+  "FSR_LR_DEG": "",
+  "strength_def": "s=k/4: last k of 4 steps, entered at x_{k-1} = z_y + kappa*sqrt(eta_{k-1})*eps",
+  "bp_def": "per step: decode z0_hat, x0 <- x0 - H^+(H x0 - y) (our BicubicOperator), re-encode, redo the step with the same noise; plus one pixel projection of the decoded output",
+  "seconds_note": "GPU-synchronised sampling seconds per image, model loading excluded",
+  "note": "LR made with our degradation; output scored with our metrics"
+ }
+}

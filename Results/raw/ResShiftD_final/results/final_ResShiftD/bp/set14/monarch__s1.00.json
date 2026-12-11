@@ -1,0 +1,84 @@
+{
+ "dataset": "set14",
+ "image": "monarch",
+ "strength": 1.0,
+ "t0": 4,
+ "nfe": 4,
+ "back_projection": true,
+ "n_seeds": 5,
+ "per_seed": [
+  {
+   "seed": 0,
+   "psnr": 31.922017605900514,
+   "ssim": 0.9186963398634322,
+   "lr_consistency": Infinity,
+   "seconds": 2.4571445384615385,
+   "lpips": 0.05863500013947487
+  },
+  {
+   "seed": 1,
+   "psnr": 31.746376845537778,
+   "ssim": 0.9142676456918043,
+   "lr_consistency": Infinity,
+   "seconds": 1.981467153846154,
+   "lpips": 0.06458801031112671
+  },
+  {
+   "seed": 2,
+   "psnr": 31.817497949250114,
+   "ssim": 0.917095825240301,
+   "lr_consistency": 91.61541825504621,
+   "seconds": 2.121384,
+   "lpips": 0.05802549794316292
+  },
+  {
+   "seed": 3,
+   "psnr": 31.80411476416956,
+   "ssim": 0.9119545115694636,
+   "lr_consistency": Infinity,
+   "seconds": 3.0148599230769233,
+   "lpips": 0.06753912568092346
+  },
+  {
+   "seed": 4,
+   "psnr": 31.764735770853505,
+   "ssim": 0.9157777491461903,
+   "lr_consistency": Infinity,
+   "seconds": 2.212431923076923,
+   "lpips": 0.059944845736026764
+  }
+ ],
+ "mean": {
+  "psnr": 31.8109485871423,
+  "ssim": 0.9155584143022384,
+  "lr_consistency": Infinity,
+  "seconds": 2.3574575076923074,
+  "lpips": 0.06174649596214295
+ },
+ "cross_seed_std": 0.009533597559968162,
+ "hr_shape": [
+  512,
+  768,
+  3
+ ],
+ "model": "resshift_bicsrx4_s4",
+ "provenance": {
+  "model": "resshift_bicsrx4_s4",
+  "resshift_commit": "bb03b7d",
+  "resshift_device": "cuda",
+  "gpu": "NVIDIA A10",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "FSR_CROP": "",
+  "FSR_LR_DEG": "",
+  "strength_def": "s=k/4: last k of 4 steps, entered at x_{k-1} = z_y + kappa*sqrt(eta_{k-1})*eps",
+  "bp_def": "per step: decode z0_hat, x0 <- x0 - H^+(H x0 - y) (our BicubicOperator), re-encode, redo the step with the same noise; plus one pixel projection of the decoded output",
+  "seconds_note": "GPU-synchronised sampling seconds per image, model loading excluded",
+  "note": "LR made with our degradation; output scored with our metrics"
+ }
+}

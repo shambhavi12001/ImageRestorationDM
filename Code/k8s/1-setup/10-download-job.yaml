@@ -1,0 +1,40 @@
+# Downloads ~6 GB (DIV2K, Set5/14, BSD100, Urban100) and the EDSR weights.
+# Resumable: if it fails, `kubectl delete job fsr-download` and apply it again.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: fsr-download
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: main
+          image: ubuntu:22.04
+          command: ["bash", "/work/faithful-sr/scripts/nrp_run.sh", "download"]
+          env:
+            - name: PYTHONUNBUFFERED
+              value: "1"
+            - name: RUN
+              value: "A"
+          resources:
+            requests:
+              cpu: "2"
+              memory: 4Gi
+            limits:
+              cpu: "2"
+              memory: 4Gi
+          volumeMounts:
+            - name: work
+              mountPath: /work
+            - name: dshm
+              mountPath: /dev/shm
+      volumes:
+        - name: work
+          persistentVolumeClaim:
+            claimName: fsr-data
+        - name: dshm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 8Gi

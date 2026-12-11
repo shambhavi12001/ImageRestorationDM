@@ -1,0 +1,45 @@
+# FIGURE references: HR, LR and bicubic of the same first 4 images of BSD100 and Urban100. CPU only.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: fsr-fig-refs
+spec:
+  backoffLimit: 6
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: main
+          image: pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime
+          command: ["bash", "/work/faithful-sr/scripts/nrp_run.sh", "refs"]
+          env:
+            - name: PYTHONUNBUFFERED
+              value: "1"
+            - name: RUN
+              value: "EDSR"
+            - name: RESULTS
+              value: "/work/results/fig_refs"
+            - name: DATASETS
+              value: "bsd100 urban100"
+            - name: LIMIT
+              value: "4"
+          resources:
+            requests:
+              cpu: "2"
+              memory: 8Gi
+            limits:
+              cpu: "2"
+              memory: 8Gi
+          volumeMounts:
+            - name: work
+              mountPath: /work
+            - name: dshm
+              mountPath: /dev/shm
+      volumes:
+        - name: work
+          persistentVolumeClaim:
+            claimName: fsr-data
+        - name: dshm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 8Gi

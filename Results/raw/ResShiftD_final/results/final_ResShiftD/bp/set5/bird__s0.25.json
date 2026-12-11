@@ -1,0 +1,84 @@
+{
+ "dataset": "set5",
+ "image": "bird",
+ "strength": 0.25,
+ "t0": 1,
+ "nfe": 1,
+ "back_projection": true,
+ "n_seeds": 5,
+ "per_seed": [
+  {
+   "seed": 0,
+   "psnr": 31.804453741302122,
+   "ssim": 0.901645684308189,
+   "lr_consistency": 67.64698287419824,
+   "seconds": 0.9315385,
+   "lpips": 0.13210511207580566
+  },
+  {
+   "seed": 1,
+   "psnr": 31.881462499622693,
+   "ssim": 0.9028703718924265,
+   "lr_consistency": 68.19269781701834,
+   "seconds": 0.705485,
+   "lpips": 0.13293719291687012
+  },
+  {
+   "seed": 2,
+   "psnr": 31.888357287878506,
+   "ssim": 0.9024451746206029,
+   "lr_consistency": 68.21094921235388,
+   "seconds": 0.7743439999999999,
+   "lpips": 0.12957826256752014
+  },
+  {
+   "seed": 3,
+   "psnr": 31.811944997688805,
+   "ssim": 0.9024310518283362,
+   "lr_consistency": 66.79615162740626,
+   "seconds": 0.5106692500000001,
+   "lpips": 0.1325637847185135
+  },
+  {
+   "seed": 4,
+   "psnr": 31.82068467157945,
+   "ssim": 0.902040714880845,
+   "lr_consistency": 66.6112874535694,
+   "seconds": 0.54627225,
+   "lpips": 0.1337442249059677
+  }
+ ],
+ "mean": {
+  "psnr": 31.84138063961431,
+  "ssim": 0.9022865995060799,
+  "lr_consistency": 67.49161379690922,
+  "seconds": 0.6936618,
+  "lpips": 0.1321857154369354
+ },
+ "cross_seed_std": 0.004005564954952894,
+ "hr_shape": [
+  288,
+  288,
+  3
+ ],
+ "model": "resshift_bicsrx4_s4",
+ "provenance": {
+  "model": "resshift_bicsrx4_s4",
+  "resshift_commit": "bb03b7d",
+  "resshift_device": "cuda",
+  "gpu": "NVIDIA A10",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "FSR_CROP": "",
+  "FSR_LR_DEG": "",
+  "strength_def": "s=k/4: last k of 4 steps, entered at x_{k-1} = z_y + kappa*sqrt(eta_{k-1})*eps",
+  "bp_def": "per step: decode z0_hat, x0 <- x0 - H^+(H x0 - y) (our BicubicOperator), re-encode, redo the step with the same noise; plus one pixel projection of the decoded output",
+  "seconds_note": "GPU-synchronised sampling seconds per image, model loading excluded",
+  "note": "LR made with our degradation; output scored with our metrics"
+ }
+}

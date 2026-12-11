@@ -1,0 +1,44 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: fsr-precision
+spec:
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: main
+          image: pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime
+          command:
+            - bash
+            - -c
+            - >
+              cd /work/faithful-sr &&
+              ln -sfn /work/data data &&
+              python -m pip install -q --no-cache-dir -r requirements-nrp.txt 2>&1 | tail -n 2 ;
+              cp /work/ckpt_A/latest.pt /tmp/ck.pt &&
+              python scripts/precision_test.py /tmp/ck.pt --split div2k_val --n 5
+              2>&1 | tee -a /work/logs/precision_A.log ;
+              sleep 5
+          env:
+            - name: PYTHONUNBUFFERED
+              value: "1"
+            - name: OMP_NUM_THREADS
+              value: "4"
+          resources:
+            requests:
+              cpu: "4"
+              memory: 12Gi
+              ephemeral-storage: 4Gi
+            limits:
+              cpu: "4"
+              memory: 12Gi
+              ephemeral-storage: 4Gi
+          volumeMounts:
+            - name: work
+              mountPath: /work
+      volumes:
+        - name: work
+          persistentVolumeClaim:
+            claimName: fsr-data

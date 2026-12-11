@@ -1,0 +1,79 @@
+{
+ "dataset": "urban100",
+ "image": "img028",
+ "model": "ResShift",
+ "psnr": 30.65956274487855,
+ "ssim": 0.828916370939298,
+ "lr_consistency": 44.471494389732044,
+ "seconds": 5.928149388320017,
+ "lpips": 0.13090670704841614,
+ "n_seeds": 5,
+ "per_seed": [
+  {
+   "seed": 0,
+   "psnr": 30.620242890496293,
+   "ssim": 0.8274597591653124,
+   "lr_consistency": 44.15661419118095,
+   "seconds": 5.530434683299973,
+   "lpips": 0.13333660364151
+  },
+  {
+   "seed": 1,
+   "psnr": 30.57682175368133,
+   "ssim": 0.8258019442809492,
+   "lr_consistency": 44.50540283581286,
+   "seconds": 5.557804091650178,
+   "lpips": 0.12656909227371216
+  },
+  {
+   "seed": 2,
+   "psnr": 30.772113254673773,
+   "ssim": 0.8313085500202761,
+   "lr_consistency": 44.5837699136796,
+   "seconds": 5.884986783350177,
+   "lpips": 0.13401328027248383
+  },
+  {
+   "seed": 3,
+   "psnr": 30.75711311034093,
+   "ssim": 0.8310459677806463,
+   "lr_consistency": 44.5423203857697,
+   "seconds": 6.193136360399512,
+   "lpips": 0.1335553228855133
+  },
+  {
+   "seed": 4,
+   "psnr": 30.57152271520041,
+   "ssim": 0.8289656334493053,
+   "lr_consistency": 44.56936462221711,
+   "seconds": 6.4743850229002415,
+   "lpips": 0.1270592361688614
+  }
+ ],
+ "cross_seed_std": 0.014676697598471412,
+ "hr_shape": [
+  680,
+  1024,
+  3
+ ],
+ "provenance": {
+  "model": "ResShift",
+  "weights": "resshift_bicsrx4_s4.pth",
+  "resshift_commit": "bb03b7d",
+  "nfe": 4,
+  "resshift_device": "mps",
+  "resshift_precision": "fp32",
+  "lpips_device": "cpu",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "FSR_CROP": "",
+  "FSR_LR_DEG": "",
+  "seconds_note": "wall clock per image on this device, includes model loading per chunk",
+  "note": "LR made with our degradation; output scored with our metrics"
+ }
+}

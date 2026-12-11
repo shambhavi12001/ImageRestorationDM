@@ -1,0 +1,79 @@
+# EXTRA EVAL, model Av, bp arm: Set5 + Set14 (19 images), 6 strengths x 5 seeds, one pod.
+# Writes into /work/results/final_Av next to bsd100 and urban100. Minutes on one GPU. Resumable.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: fsr-extra-av-bp
+spec:
+  backoffLimit: 20
+  completions: 1
+  parallelism: 1
+  completionMode: Indexed
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: main
+          image: pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime
+          command: ["bash", "/work/faithful-sr/scripts/nrp_run.sh", "sweep"]
+          env:
+            - name: PYTHONUNBUFFERED
+              value: "1"
+            - name: RUN
+              value: "Av"
+            - name: ARM
+              value: "bp"
+            - name: CHECKPOINT
+              value: "/work/out/final_Av.pt"
+            - name: RESULTS
+              value: "/work/results/final_Av"
+            - name: NUM_SHARDS
+              value: "1"
+            - name: DATASETS
+              value: "set5 set14"
+            - name: SAVE_IMAGES
+              value: "0"
+          resources:
+            requests:
+              nvidia.com/gpu: "1"
+              cpu: "6"
+              memory: 24Gi
+            limits:
+              nvidia.com/gpu: "1"
+              cpu: "6"
+              memory: 24Gi
+          volumeMounts:
+            - name: work
+              mountPath: /work
+            - name: dshm
+              mountPath: /dev/shm
+      volumes:
+        - name: work
+          persistentVolumeClaim:
+            claimName: fsr-data
+        - name: dshm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 8Gi
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: nvidia.com/gpu.product
+                    operator: In
+                    values:
+                      - NVIDIA-GeForce-RTX-3090
+                      - NVIDIA-A10
+                      - NVIDIA-L40
+                      - NVIDIA-RTX-A6000
+                      - NVIDIA-L40S
+                      - NVIDIA-GeForce-RTX-4090
+                      - NVIDIA-L4
+                      - NVIDIA-RTX-A5000
+                  # If a pod dies with UnexpectedAdmissionError ("GPU is lost") on one node,
+                  # remove the leading # of the next four lines and put that node's name in.
+                  # - key: kubernetes.io/hostname
+                  #   operator: NotIn
+                  #   values:
+                  #     - NODE-NAME-HERE

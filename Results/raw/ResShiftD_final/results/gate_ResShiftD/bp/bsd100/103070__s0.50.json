@@ -1,0 +1,57 @@
+{
+ "dataset": "bsd100",
+ "image": "103070",
+ "strength": 0.5,
+ "t0": 2,
+ "nfe": 2,
+ "back_projection": true,
+ "n_seeds": 2,
+ "per_seed": [
+  {
+   "seed": 0,
+   "psnr": 30.04779158994822,
+   "ssim": 0.8302228152320277,
+   "lr_consistency": 78.10716498724125,
+   "seconds": 1.77583925,
+   "lpips": 0.30255770683288574
+  },
+  {
+   "seed": 1,
+   "psnr": 30.080109121436905,
+   "ssim": 0.8305581319150698,
+   "lr_consistency": 78.69520824881336,
+   "seconds": 1.7065015,
+   "lpips": 0.3014272451400757
+  }
+ ],
+ "mean": {
+  "psnr": 30.063950355692562,
+  "ssim": 0.8303904735735488,
+  "lr_consistency": 78.40118661802731,
+  "seconds": 1.7411703749999998,
+  "lpips": 0.3019924759864807
+ },
+ "cross_seed_std": 0.004513648941227538,
+ "hr_shape": [
+  320,
+  480,
+  3
+ ],
+ "model": "resshift_bicsrx4_s4",
+ "provenance": {
+  "model": "resshift_bicsrx4_s4",
+  "resshift_commit": "bb03b7d",
+  "resshift_device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "seeds": [
+   0,
+   1
+  ],
+  "FSR_CROP": "",
+  "FSR_LR_DEG": "",
+  "strength_def": "s=k/4: last k of 4 steps, entered at x_{k-1} = z_y + kappa*sqrt(eta_{k-1})*eps",
+  "bp_def": "per step: decode z0_hat, x0 <- x0 - H^+(H x0 - y) (our BicubicOperator), re-encode, redo the step with the same noise; plus one pixel projection of the decoded output",
+  "seconds_note": "GPU-synchronised sampling seconds per image, model loading excluded",
+  "note": "LR made with our degradation; output scored with our metrics"
+ }
+}

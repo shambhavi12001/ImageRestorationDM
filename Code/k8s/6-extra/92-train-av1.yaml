@@ -1,0 +1,70 @@
+# Replicate of model Av (v-prediction, 200000 steps), seed 13, trained from scratch
+# as Av, so replicates differ only in the v stage. Writes /work/ckpt_Av1. KEEP_LAST 2.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: fsr-train-av1
+spec:
+  backoffLimit: 12
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: main
+          image: pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime
+          command: ["bash", "/work/faithful-sr/scripts/nrp_run.sh", "train"]
+          env:
+            - name: PYTHONUNBUFFERED
+              value: "1"
+            - name: RUN
+              value: "Av1"
+            - name: SEED
+              value: "13"
+            - name: STEPS
+              value: "272500"
+            - name: BATCH_SIZE
+              value: "16"
+            - name: PATCH
+              value: "128"
+            - name: KEEP_LAST
+              value: "2"
+            - name: PRED
+              value: "v"
+          resources:
+            requests:
+              nvidia.com/gpu: "1"
+              cpu: "4"
+              memory: 24Gi
+            limits:
+              nvidia.com/gpu: "1"
+              cpu: "4"
+              memory: 24Gi
+          volumeMounts:
+            - name: work
+              mountPath: /work
+            - name: dshm
+              mountPath: /dev/shm
+      volumes:
+        - name: work
+          persistentVolumeClaim:
+            claimName: fsr-data
+        - name: dshm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 8Gi
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+              - matchExpressions:
+                  - key: nvidia.com/gpu.product
+                    operator: In
+                    values:
+                      - NVIDIA-GeForce-RTX-3090
+                      - NVIDIA-A10
+                      - NVIDIA-L40
+                      - NVIDIA-RTX-A6000
+                      - NVIDIA-L40S
+                      - NVIDIA-GeForce-RTX-4090
+                      - NVIDIA-L4
+                      - NVIDIA-RTX-A5000

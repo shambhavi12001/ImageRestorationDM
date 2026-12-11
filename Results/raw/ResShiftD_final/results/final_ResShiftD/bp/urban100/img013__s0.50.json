@@ -1,0 +1,84 @@
+{
+ "dataset": "urban100",
+ "image": "img013",
+ "strength": 0.5,
+ "t0": 2,
+ "nfe": 2,
+ "back_projection": true,
+ "n_seeds": 5,
+ "per_seed": [
+  {
+   "seed": 0,
+   "psnr": 28.707902084469797,
+   "ssim": 0.8162734772869252,
+   "lr_consistency": 83.06330060615485,
+   "seconds": 3.452484838383839,
+   "lpips": 0.21872583031654358
+  },
+  {
+   "seed": 1,
+   "psnr": 28.669361247601245,
+   "ssim": 0.8151548259001578,
+   "lr_consistency": 83.17106672556204,
+   "seconds": 3.506106878787879,
+   "lpips": 0.2174774557352066
+  },
+  {
+   "seed": 2,
+   "psnr": 28.707387246835857,
+   "ssim": 0.8161360806006155,
+   "lr_consistency": 83.80836549612967,
+   "seconds": 3.477013080808081,
+   "lpips": 0.21547648310661316
+  },
+  {
+   "seed": 3,
+   "psnr": 28.674548403267693,
+   "ssim": 0.8154559750099797,
+   "lr_consistency": 83.01648023141237,
+   "seconds": 3.4694489595959594,
+   "lpips": 0.21888750791549683
+  },
+  {
+   "seed": 4,
+   "psnr": 28.694180397767973,
+   "ssim": 0.8162590110435961,
+   "lr_consistency": 84.16590834311577,
+   "seconds": 4.413846828282829,
+   "lpips": 0.2164810597896576
+  }
+ ],
+ "mean": {
+  "psnr": 28.69067587598851,
+  "ssim": 0.8158558739682548,
+  "lr_consistency": 83.44502428047494,
+  "seconds": 3.6637801171717177,
+  "lpips": 0.21740966737270356
+ },
+ "cross_seed_std": 0.0061296861708494965,
+ "hr_shape": [
+  764,
+  1024,
+  3
+ ],
+ "model": "resshift_bicsrx4_s4",
+ "provenance": {
+  "model": "resshift_bicsrx4_s4",
+  "resshift_commit": "bb03b7d",
+  "resshift_device": "cuda",
+  "gpu": "NVIDIA A10",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "FSR_CROP": "",
+  "FSR_LR_DEG": "",
+  "strength_def": "s=k/4: last k of 4 steps, entered at x_{k-1} = z_y + kappa*sqrt(eta_{k-1})*eps",
+  "bp_def": "per step: decode z0_hat, x0 <- x0 - H^+(H x0 - y) (our BicubicOperator), re-encode, redo the step with the same noise; plus one pixel projection of the decoded output",
+  "seconds_note": "GPU-synchronised sampling seconds per image, model loading excluded",
+  "note": "LR made with our degradation; output scored with our metrics"
+ }
+}

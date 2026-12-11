@@ -1,0 +1,66 @@
+{
+ "dataset": "bsd100",
+ "image": "210088",
+ "strength": 1.0,
+ "t0": 4,
+ "nfe": 4,
+ "back_projection": false,
+ "n_seeds": 3,
+ "per_seed": [
+  {
+   "seed": 0,
+   "psnr": 24.75005334077209,
+   "ssim": 0.7199149447310911,
+   "lr_consistency": 44.79201715804453,
+   "seconds": 0.45133191836734693,
+   "lpips": 0.6054146885871887
+  },
+  {
+   "seed": 1,
+   "psnr": 24.74019931775187,
+   "ssim": 0.7193871053766365,
+   "lr_consistency": 44.51450365620296,
+   "seconds": 0.44975412244897967,
+   "lpips": 0.6061228513717651
+  },
+  {
+   "seed": 2,
+   "psnr": 24.73331081858555,
+   "ssim": 0.7197697718740119,
+   "lr_consistency": 44.58512246975813,
+   "seconds": 0.48147732653061226,
+   "lpips": 0.6071180701255798
+  }
+ ],
+ "mean": {
+  "psnr": 24.741187825703168,
+  "ssim": 0.7196906073272465,
+  "lr_consistency": 44.63054776133521,
+  "seconds": 0.46085445578231293,
+  "lpips": 0.6062185366948446
+ },
+ "cross_seed_std": 0.005238440141258529,
+ "hr_shape": [
+  480,
+  320,
+  3
+ ],
+ "model": "resshift_bicsrx4_s4",
+ "provenance": {
+  "model": "resshift_bicsrx4_s4",
+  "resshift_commit": "bb03b7d",
+  "resshift_device": "cuda",
+  "gpu": "NVIDIA A10",
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "FSR_CROP": "",
+  "FSR_LR_DEG": "blur1.0",
+  "strength_def": "s=k/4: last k of 4 steps, entered at x_{k-1} = z_y + kappa*sqrt(eta_{k-1})*eps",
+  "bp_def": "per step: decode z0_hat, x0 <- x0 - H^+(H x0 - y) (our BicubicOperator), re-encode, redo the step with the same noise; plus one pixel projection of the decoded output",
+  "seconds_note": "GPU-synchronised sampling seconds per image, model loading excluded",
+  "note": "LR made with our degradation; output scored with our metrics"
+ }
+}

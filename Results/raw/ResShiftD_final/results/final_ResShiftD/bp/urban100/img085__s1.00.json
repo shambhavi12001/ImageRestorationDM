@@ -1,0 +1,84 @@
+{
+ "dataset": "urban100",
+ "image": "img085",
+ "strength": 1.0,
+ "t0": 4,
+ "nfe": 4,
+ "back_projection": true,
+ "n_seeds": 5,
+ "per_seed": [
+  {
+   "seed": 0,
+   "psnr": 27.632068192639366,
+   "ssim": 0.8887355973977227,
+   "lr_consistency": 70.94727057328454,
+   "seconds": 6.15365096969697,
+   "lpips": 0.09513624012470245
+  },
+  {
+   "seed": 1,
+   "psnr": 27.73636065015246,
+   "ssim": 0.8892915775897776,
+   "lr_consistency": 71.70509158234314,
+   "seconds": 6.260291868686869,
+   "lpips": 0.09158903360366821
+  },
+  {
+   "seed": 2,
+   "psnr": 27.770383454481056,
+   "ssim": 0.8899374649693901,
+   "lr_consistency": 72.2783672425878,
+   "seconds": 6.763925595959595,
+   "lpips": 0.0972605049610138
+  },
+  {
+   "seed": 3,
+   "psnr": 27.701811946216644,
+   "ssim": 0.8886664616207176,
+   "lr_consistency": 71.0780110556746,
+   "seconds": 5.7795205757575765,
+   "lpips": 0.09729458391666412
+  },
+  {
+   "seed": 4,
+   "psnr": 27.597880677101408,
+   "ssim": 0.8863657337179153,
+   "lr_consistency": 72.48112249339658,
+   "seconds": 6.08183690909091,
+   "lpips": 0.09413450211286545
+  }
+ ],
+ "mean": {
+  "psnr": 27.68770098411819,
+  "ssim": 0.8885993670591047,
+  "lr_consistency": 71.69797258945734,
+  "seconds": 6.207845183838384,
+  "lpips": 0.0950829729437828
+ },
+ "cross_seed_std": 0.011993518477730723,
+ "hr_shape": [
+  676,
+  1024,
+  3
+ ],
+ "model": "resshift_bicsrx4_s4",
+ "provenance": {
+  "model": "resshift_bicsrx4_s4",
+  "resshift_commit": "bb03b7d",
+  "resshift_device": "cuda",
+  "gpu": "NVIDIA A10",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "FSR_CROP": "",
+  "FSR_LR_DEG": "",
+  "strength_def": "s=k/4: last k of 4 steps, entered at x_{k-1} = z_y + kappa*sqrt(eta_{k-1})*eps",
+  "bp_def": "per step: decode z0_hat, x0 <- x0 - H^+(H x0 - y) (our BicubicOperator), re-encode, redo the step with the same noise; plus one pixel projection of the decoded output",
+  "seconds_note": "GPU-synchronised sampling seconds per image, model loading excluded",
+  "note": "LR made with our degradation; output scored with our metrics"
+ }
+}

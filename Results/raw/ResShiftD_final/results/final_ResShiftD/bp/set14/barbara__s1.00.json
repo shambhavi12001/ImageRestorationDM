@@ -1,0 +1,84 @@
+{
+ "dataset": "set14",
+ "image": "barbara",
+ "strength": 1.0,
+ "t0": 4,
+ "nfe": 4,
+ "back_projection": true,
+ "n_seeds": 5,
+ "per_seed": [
+  {
+   "seed": 0,
+   "psnr": 26.27973332019536,
+   "ssim": 0.7442588001255951,
+   "lr_consistency": Infinity,
+   "seconds": 2.4571445384615385,
+   "lpips": 0.2629626393318176
+  },
+  {
+   "seed": 1,
+   "psnr": 26.18146391875006,
+   "ssim": 0.7396595231089795,
+   "lr_consistency": Infinity,
+   "seconds": 1.981467153846154,
+   "lpips": 0.2529682219028473
+  },
+  {
+   "seed": 2,
+   "psnr": 26.22489706625208,
+   "ssim": 0.742333219466424,
+   "lr_consistency": Infinity,
+   "seconds": 2.121384,
+   "lpips": 0.2581714987754822
+  },
+  {
+   "seed": 3,
+   "psnr": 26.259206532216936,
+   "ssim": 0.7445275616093385,
+   "lr_consistency": Infinity,
+   "seconds": 3.0148599230769233,
+   "lpips": 0.2657993733882904
+  },
+  {
+   "seed": 4,
+   "psnr": 26.231839995240417,
+   "ssim": 0.7421157823520064,
+   "lr_consistency": Infinity,
+   "seconds": 2.212431923076923,
+   "lpips": 0.25203680992126465
+  }
+ ],
+ "mean": {
+  "psnr": 26.235428166530973,
+  "ssim": 0.7425789773324688,
+  "lr_consistency": Infinity,
+  "seconds": 2.3574575076923074,
+  "lpips": 0.25838770866394045
+ },
+ "cross_seed_std": 0.010584233654826504,
+ "hr_shape": [
+  576,
+  720,
+  3
+ ],
+ "model": "resshift_bicsrx4_s4",
+ "provenance": {
+  "model": "resshift_bicsrx4_s4",
+  "resshift_commit": "bb03b7d",
+  "resshift_device": "cuda",
+  "gpu": "NVIDIA A10",
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "FSR_CROP": "",
+  "FSR_LR_DEG": "",
+  "strength_def": "s=k/4: last k of 4 steps, entered at x_{k-1} = z_y + kappa*sqrt(eta_{k-1})*eps",
+  "bp_def": "per step: decode z0_hat, x0 <- x0 - H^+(H x0 - y) (our BicubicOperator), re-encode, redo the step with the same noise; plus one pixel projection of the decoded output",
+  "seconds_note": "GPU-synchronised sampling seconds per image, model loading excluded",
+  "note": "LR made with our degradation; output scored with our metrics"
+ }
+}

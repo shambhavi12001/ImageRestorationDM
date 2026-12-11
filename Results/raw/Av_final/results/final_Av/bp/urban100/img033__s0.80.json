@@ -1,0 +1,73 @@
+{
+  "dataset": "urban100",
+  "image": "img033",
+  "strength": 0.8,
+  "t0": 800,
+  "nfe": 40,
+  "back_projection": true,
+  "n_seeds": 5,
+  "per_seed": [
+    {
+      "seed": 0,
+      "psnr": 27.356991003304127,
+      "ssim": 0.8152164782828472,
+      "lr_consistency": 103.31589006432894,
+      "seconds": 16.685996253974736,
+      "lpips": 0.14894543588161469
+    },
+    {
+      "seed": 1,
+      "psnr": 27.380771638336583,
+      "ssim": 0.8170703280853217,
+      "lr_consistency": 106.32619002096875,
+      "seconds": 16.70213672297541,
+      "lpips": 0.14745457470417023
+    },
+    {
+      "seed": 2,
+      "psnr": 27.25061491649965,
+      "ssim": 0.8147138668836148,
+      "lr_consistency": Infinity,
+      "seconds": 16.707915171049535,
+      "lpips": 0.14724524319171906
+    },
+    {
+      "seed": 3,
+      "psnr": 27.278013506171046,
+      "ssim": 0.8150342507456015,
+      "lr_consistency": Infinity,
+      "seconds": 16.705740271951072,
+      "lpips": 0.14956970512866974
+    },
+    {
+      "seed": 4,
+      "psnr": 27.331772463858638,
+      "ssim": 0.8152488641263452,
+      "lr_consistency": Infinity,
+      "seconds": 16.709392722928897,
+      "lpips": 0.14572270214557648
+    }
+  ],
+  "mean": {
+    "psnr": 27.319632705634014,
+    "ssim": 0.815456757624746,
+    "lr_consistency": Infinity,
+    "seconds": 16.70223622857593,
+    "lpips": 0.14778753221035004
+  },
+  "cross_seed_std": 0.011115651928069336,
+  "hr_shape": [
+    680,
+    1024,
+    3
+  ],
+  "provenance": {
+    "git_commit": "unknown",
+    "config_hash": "afb524b11132",
+    "checkpoint": "/work/out/final_Av.pt",
+    "device": "cuda",
+    "host": "fsr-sweep-av-bp-5",
+    "python": "3.11.13",
+    "timestamp": "2026-11-11T00:42:36Z"
+  }
+}
