@@ -11,8 +11,7 @@ and test whether projecting the output back onto the input (**back-projection**,
 operating point toward faithfulness without a perceptual cost. Pretrained EDSR, SwinIR, ESRGAN and
 ResShift are run on the same images as references.
 
-The report is `Final.pdf` on Gradescope. This repository holds the code and every result behind its
-tables and figures.
+This repository holds the code and every result behind its tables and figures.
 
 ---
 
