@@ -1,14 +1,15 @@
-﻿# faithful-sr
+# faithful-sr
 
 4x diffusion super-resolution with a strength dial s and optional back-projection (bp). ECE 285, UC San Diego. Shlok Bagmar, Shubhan Mital, Shambhavi Singh.
 
-    Input\       test_images\ (239 HR test images), configs\
-    Code\        src\, scripts\, k8s\, docs\, resshift_go.ps1
+    Code\        src\, scripts\, k8s\, docs\, configs\base.yaml, resshift_go.ps1
     Results\     raw\ (per-image results, one folder per run), analysis\ (tables and figures)
+
+The 239 HR test images (BSD100, Urban100, Set5, Set14, DIV2K validation subset), the training data and the model checkpoints are not included. The analysis scripts below run from the results in this repo and need no images.
 
 Do not rename the *_final folders in Results\raw; the analysis finds them by name.
 
-Re-run the analysis from this folder:
+Install with `pip install -r requirements.txt`, then re-run the analysis from the repo root:
 
     python Code\scripts\final_analysis.py Results\raw --out Results\analysis\final
     python Code\scripts\resshift_dial.py Results\raw --out Results\analysis\resshift_dial
